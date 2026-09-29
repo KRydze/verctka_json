@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Работа с JSON в Java: библиотеки Jackson, Gson, org.json, Maven-зависимости, сериализация POJO, обработка ошибок.">
+  <meta name="keywords" content="JSON, Java, Jackson, Gson, org.json, ObjectMapper, сериализация, POJO">
+  <title>JSON в Java — JSON Guide</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="logo" aria-label="JSON Guide — на главную">
+        <span class="logo__bracket">{</span> JSON Guide <span class="logo__bracket">}</span>
+      </a>
+
+      <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav id="main-nav" class="main-nav" aria-label="Основная навигация">
+        <ul class="main-nav__list">
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="syntax.html">Синтаксис</a></li>
+          <li class="has-submenu">
+            <a href="#" aria-haspopup="true" aria-expanded="false">Языки</a>
+            <ul class="submenu">
+              <li><a href="js.html">JavaScript</a></li>
+              <li><a href="python.html">Python</a></li>
+              <li><a href="java.html" aria-current="page">Java</a></li>
+              <li><a href="cpp.html">C++</a></li>
+              <li><a href="php.html">PHP</a></li>
+            </ul>
+          </li>
+          <li><a href="compare.html">Сравнение</a></li>
+          <li><a href="tools.html">Инструменты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <div class="container">
+        <ol>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="#">Языки</a></li>
+          <li aria-current="page">Java</li>
+        </ol>
+      </div>
+    </nav>
+
+    <article class="page">
+      <div class="container">
+
+        <header class="page__header">
+          <h1>Работа с JSON в Java</h1>
+          <p class="lead">
+            В Java нет встроенной поддержки JSON — используются сторонние библиотеки.
+            Самые популярные: <strong>Jackson</strong>, <strong>Gson</strong> и
+            <strong>org.json</strong>. Разберём все три, начнём с Jackson.
+          </p>
+        </header>
+
+        <section class="page__section" aria-labelledby="libraries">
+          <h2 id="libraries">1. Выбор библиотеки</h2>
+          <p>
+            Каждая библиотека имеет свой стиль работы. Jackson — стандарт де-факто
+            в Spring-приложениях, Gson — минималистичен и хорош для Android,
+            org.json — простой и без зависимостей.
+          </p>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <caption>Популярные JSON-библиотеки для Java</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Библиотека</th>
+                  <th scope="col">Maven-координаты</th>
+                  <th scope="col">Особенность</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Jackson</th>
+                  <td><code>com.fasterxml.jackson.core:jackson-databind</code></td>
+                  <td>Быстрая, гибкая, де-факто стандарт</td>
+                </tr>
+                <tr>
+                  <th scope="row">Gson</th>
+                  <td><code>com.google.code.gson:gson</code></td>
+                  <td>Простой API от Google, идеален для Android</td>
+                </tr>
+                <tr>
+                  <th scope="row">org.json</th>
+                  <td><code>org.json:json</code></td>
+                  <td>Минималистичная, без POJO</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <aside class="callout callout--info">
+            <strong>Совет:</strong> если вы только начинаете — берите Jackson. Если
+            пишете под Android — Gson. Если нужно распарсить одну маленькую строку —
+            org.json.
+          </aside>
+        </section>
+
+        <section class="page__section" aria-labelledby="maven">
+          <h2 id="maven">2. Подключение через Maven</h2>
+
+          <p>Добавьте зависимость в <code>pom.xml</code>:</p>
+
+          <pre><code class="language-xml">&lt;dependency&gt;
+    &lt;groupId&gt;com.fasterxml.jackson.core&lt;/groupId&gt;
+    &lt;artifactId&gt;jackson-databind&lt;/artifactId&gt;
+    &lt;version&gt;2.17.0&lt;/version&gt;
+&lt;/dependency&gt;</code></pre>
+
+          <p>Для Gson:</p>
+
+          <pre><code class="language-xml">&lt;dependency&gt;
+    &lt;groupId&gt;com.google.code.gson&lt;/groupId&gt;
+    &lt;artifactId&gt;gson&lt;/artifactId&gt;
+    &lt;version&gt;2.11.0&lt;/version&gt;
+&lt;/dependency&gt;</code></pre>
+
+          <p>Для Gradle (<code>build.gradle</code>):</p>
+
+          <pre><code class="language-groovy">implementation 'com.fasterxml.jackson.core:jackson-databind:2.17.0'</code></pre>
+        </section>
+
+        <section class="page__section" aria-labelledby="jackson-read">
+          <h2 id="jackson-read">3. Jackson — чтение JSON</h2>
+          <p>
+            Центральный класс Jackson — <code>ObjectMapper</code>. Он умеет
+            превращать JSON в Java-объекты и обратно.
+          </p>
+
+          <pre><code class="language-java">import com.fasterxml.jackson.databind.ObjectMapper;
+
+public class Example {
+    public static void main(String[] args) throws Exception {
+        ObjectMapper mapper = new ObjectMapper();
+
+        String json = "{\"name\":\"Alice\",\"age\":30}";
+
+        // В Map
+        Map&lt;String, Object&gt; map = mapper.readValue(json, Map.class);
+        System.out.println(map.get("name")); // Alice
+
+        // В POJO
+        User user = mapper.readValue(json, User.class);
+        System.out.println(user.getName());  // Alice
+    }
+}</code></pre>
+
+          <h3>POJO-класс User</h3>
+
+          <pre><code class="language-java">public class User {
+    private String name;
+    private int age;
+
+    public User() {} // нужен конструктор по умолчанию
+
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+
+    public int getAge() { return age; }
+    public void setAge(int age) { this.age = age; }
+}</code></pre>
+
+          <aside class="callout callout--warning">
+            <strong>Обратите внимание:</strong> Jackson работает через геттеры и сеттеры.
+            Если их нет, поля нужно пометить аннотацией <code>@JsonProperty</code>.
+            И обязателен публичный конструктор по умолчанию (или <code>@JsonCreator</code>).
+          </aside>
+        </section>
+
+        <section class="page__section" aria-labelledby="jackson-write">
+          <h2 id="jackson-write">4. Jackson — запись JSON</h2>
+
+          <pre><code class="language-java">ObjectMapper mapper = new ObjectMapper();
+
+User user = new User();
+user.setName("Alice");
+user.setAge(30);
+
+// Компактно
+String compact = mapper.writeValueAsString(user);
+// {"name":"Alice","age":30}
+
+// С отступами
+String pretty = mapper.writerWithDefaultPrettyPrinter()
+                     .writeValueAsString(user);</code></pre>
+        </section>
+
+        <section class="page__section" aria-labelledby="jackson-file">
+          <h2 id="jackson-file">5. Jackson — работа с файлами</h2>
+
+          <pre><code class="language-java">ObjectMapper mapper = new ObjectMapper();
+
+// Чтение
+User user = mapper.readValue(new File("user.json"), User.class);
+
+// Запись
+mapper.writerWithDefaultPrettyPrinter()
+      .writeValue(new File("out.json"), user);</code></pre>
+        </section>
+
+        <section class="page__section" aria-labelledby="annotations">
+          <h2 id="annotations">6. Аннотации Jackson</h2>
+          <p>
+            Если имена полей в JSON и в Java-классе различаются, используются
+            аннотации. Они же управляют сериализацией отдельных полей.
+          </p>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <caption>Основные аннотации Jackson</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Аннотация</th>
+                  <th scope="col">Назначение</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row"><code>@JsonProperty</code></th>
+                  <td>Задаёт имя поля в JSON</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>@JsonIgnore</code></th>
+                  <td>Исключает поле из сериализации</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>@JsonFormat</code></th>
+                  <td>Формат даты и времени</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>@JsonCreator</code></th>
+                  <td>Конструктор для десериализации без сеттеров</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>@JsonInclude</code></th>
+                  <td>Управляет включением null-полей</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <pre><code class="language-java">public class User {
+    @JsonProperty("user_name")
+    private String name;
+
+    @JsonIgnore
+    private String password;
+
+    @JsonFormat(pattern = "yyyy-MM-dd")
+    private LocalDate birthday;
+}</code></pre>
+        </section>
+
+        <section class="page__section" aria-labelledby="gson">
+          <h2 id="gson">7. Gson — альтернатива</h2>
+          <p>
+            Gson проще Jackson: не требует геттеров и сеттеров, работает
+            напрямую с полями.
+          </p>
+
+          <pre><code class="language-java">import com.google.gson.Gson;
+
+Gson gson = new Gson();
+
+// Парсинг
+User user = gson.fromJson(json, User.class);
+
+// Сериализация
+String out = gson.toJson(user);
+
+// Красивый вывод
+Gson pretty = new GsonBuilder().setPrettyPrinting().create();
+String formatted = pretty.toJson(user);</code></pre>
+
+          <h3>Аннотации Gson</h3>
+
+          <pre><code class="language-java">public class User {
+    @SerializedName("user_name")
+    private String name;
+
+    @Expose(serialize = false)
+    private String password;
+}</code></pre>
+
+          <aside class="callout callout--info">
+            <strong>Разница с Jackson:</strong> Gson без настройки использует
+            поля напрямую, а не геттеры/сеттеры. Это удобнее, но не работает
+            с классами без конструктора по умолчанию.
+          </aside>
+        </section>
+
+        <section class="page__section" aria-labelledby="orgjson">
+          <h2 id="orgjson">8. org.json — минималистичный вариант</h2>
+          <p>
+            Библиотека <code>org.json</code> работает с нетипизированными
+            объектами <code>JSONObject</code> и <code>JSONArray</code>.
+            Не требует POJO.
+          </p>
+
+          <pre><code class="language-java">import org.json.JSONObject;
+
+String json = "{\"name\":\"Alice\",\"age\":30}";
+JSONObject obj = new JSONObject(json);
+
+String name = obj.getString("name");  // Alice
+int age = obj.getInt("age");          // 30
+
+// Создание
+JSONObject out = new JSONObject();
+out.put("name", "Alice");
+out.put("age", 30);
+System.out.println(out.toString());</code></pre>
+
+          <aside class="callout callout--warning">
+            <strong>Обратите внимание:</strong> org.json бросает
+            непроверяемые исключения <code>JSONException</code>, которые
+            не требуют <code>try/catch</code>, но могут «взорваться» в рантайме.
+          </aside>
+        </section>
+
+        <section class="page__section" aria-labelledby="errors">
+          <h2 id="errors">9. Обработка ошибок</h2>
+          <p>
+            У Jackson основное исключение — <code>JsonProcessingException</code>.
+            Оно проверяемое, поэтому обязательно оборачивать в <code>try/catch</code>.
+          </p>
+
+          <pre><code class="language-java">ObjectMapper mapper = new ObjectMapper();
+
+try {
+    User user = mapper.readValue(badJson, User.class);
+} catch (JsonProcessingException e) {
+    System.err.println("Ошибка JSON: " + e.getMessage());
+    System.err.println("Строка: " + e.getLocation().getLineNr());
+} catch (IOException e) {
+    System.err.println("Ошибка чтения: " + e.getMessage());
+}</code></pre>
+
+          <p>У Gson — <code>JsonSyntaxException</code> (наследник RuntimeException):</p>
+
+          <pre><code class="language-java">try {
+    User user = gson.fromJson(badJson, User.class);
+} catch (JsonSyntaxException e) {
+    System.err.println("Ошибка: " + e.getMessage());
+}</code></pre>
+        </section>
+
+        <section class="page__section" aria-labelledby="datetypes">
+          <h2 id="datetypes">10. Дата и время</h2>
+          <p>
+            По умолчанию Jackson сериализует даты в виде timestamp (миллисекунды
+            с 1970 года). Чтобы получить ISO-8601, добавьте модуль:
+          </p>
+
+          <pre><code class="language-java">ObjectMapper mapper = new ObjectMapper();
+mapper.registerModule(new JavaTimeModule());
+mapper.disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
+
+// Теперь LocalDate и Instant будут в ISO-формате
+// "2025-01-15T10:30:00Z"</code></pre>
+
+          <p>В Gson для этого настраивают адаптер вручную:</p>
+
+          <pre><code class="language-java">Gson gson = new GsonBuilder()
+    .setDateFormat("yyyy-MM-dd'T'HH:mm:ss")
+    .create();</code></pre>
+        </section>
+
+        <section class="page__section" aria-labelledby="cheatsheet">
+          <h2 id="cheatsheet">Шпаргалка</h2>
+          <ul class="tips-list">
+            <li><strong>Jackson:</strong> <code>mapper.readValue()</code> / <code>mapper.writeValueAsString()</code>.</li>
+            <li><strong>Gson:</strong> <code>gson.fromJson()</code> / <code>gson.toJson()</code>.</li>
+            <li><strong>org.json:</strong> <code>new JSONObject(str)</code> / <code>obj.toString()</code>.</li>
+            <li>Для POJO нужен пустой конструктор и (для Jackson) геттеры/сеттеры.</li>
+            <li>Аннотация <code>@JsonProperty</code> — кастомные имена полей.</li>
+            <li><code>@JsonIgnore</code> — исключить поле (пароли, токены).</li>
+            <li>Для дат в Jackson добавьте <code>JavaTimeModule</code>.</li>
+          </ul>
+        </section>
+
+        <nav class="page-nav" aria-label="Навигация по страницам">
+          <a href="python.html" class="page-nav__prev">← Python</a>
+          <a href="cpp.html" class="page-nav__next">C++ →</a>
+        </nav>
+
+      </div>
+    </article>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2025 JSON Guide. Учебный проект по фронтенд-разработке.</p>
+      <nav aria-label="Навигация в подвале">
+        <ul class="footer-nav">
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="syntax.html">Синтаксис</a></li>
+          <li><a href="compare.html">Сравнение</a></li>
+          <li><a href="tools.html">Инструменты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

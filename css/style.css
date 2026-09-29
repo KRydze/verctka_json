@@ -1,0 +1,1347 @@
+@charset "UTF-8";
+/* ==========================================================================
+   LAYOUT — сетка, структура страниц, шапка, футер
+   ========================================================================== */
+/* --------------------------------------------------------------------------
+   1. ГЛОБАЛЬНЫЕ СБРОСЫ И БАЗОВЫЕ СТИЛИ
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+@media (max-width: 768px) {
+  html {
+    font-size: 15px;
+  }
+}
+
+body {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #1f2937;
+  background: #f7f9fc;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+img,
+svg,
+video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: #2563eb;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+a:hover {
+  color: rgb(6.9467787115%, 28.4817927171%, 75.7198879552%);
+  text-decoration: underline;
+}
+
+button {
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+/* --------------------------------------------------------------------------
+   2. КОНТЕЙНЕР (Jeet + подстраховка)
+   -------------------------------------------------------------------------- */
+.container::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+.container {
+  width: auto;
+  max-width: 1200px;
+  float: none;
+  display: block;
+  margin-right: auto;
+  margin-left: auto;
+  padding-left: 0;
+  padding-right: 0;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   3. ОСНОВНОЙ КОНТЕНТ
+   -------------------------------------------------------------------------- */
+.site-main {
+  flex: 1 0 auto;
+  padding-bottom: 3rem;
+}
+
+/* --------------------------------------------------------------------------
+   4. ШАПКА САЙТА
+   -------------------------------------------------------------------------- */
+.site-header {
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+.site-header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  gap: 1rem;
+}
+
+/* Логотип */
+.logo {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1f2937;
+  letter-spacing: -0.02em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15em;
+  text-decoration: none;
+}
+.logo:hover {
+  text-decoration: none;
+  color: #2563eb;
+}
+.logo__bracket {
+  color: #2563eb;
+  font-family: "JetBrains Mono", "Fira Code", monospace;
+  font-weight: 800;
+}
+
+/* --------------------------------------------------------------------------
+   5. НАВИГАЦИЯ
+   -------------------------------------------------------------------------- */
+.main-nav__list {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+.main-nav li {
+  position: relative;
+  list-style: none;
+  margin: 0;
+}
+.main-nav a {
+  display: block;
+  padding: 0.5rem 0.85rem;
+  color: #1f2937;
+  font-size: 0.95rem;
+  font-weight: 500;
+  border-radius: 6px;
+  transition: background 0.2s, color 0.2s;
+  text-decoration: none;
+}
+.main-nav a:hover {
+  background: rgba(37, 99, 235, 0.08);
+  color: #2563eb;
+  text-decoration: none;
+}
+.main-nav a[aria-current=page] {
+  color: #2563eb;
+  background: rgba(37, 99, 235, 0.1);
+}
+
+/* --------------------------------------------------------------------------
+   6. ПОДМЕНЮ "ЯЗЫКИ"
+   -------------------------------------------------------------------------- */
+.submenu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 180px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  padding: 0.4rem;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+  z-index: 110;
+}
+.submenu a {
+  padding: 0.5rem 0.75rem;
+  font-size: 0.9rem;
+  border-radius: 6px;
+}
+
+@media (min-width: 769px) {
+  .has-submenu:hover > .submenu, .has-submenu:focus-within > .submenu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   7. БУРГЕР-МЕНЮ
+   -------------------------------------------------------------------------- */
+.burger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  padding: 8px;
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+.burger:hover {
+  background: rgba(37, 99, 235, 0.08);
+}
+.burger span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: #1f2937;
+  border-radius: 2px;
+  transition: transform 0.25s, opacity 0.25s;
+}
+.burger[aria-expanded=true] span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.burger[aria-expanded=true] span:nth-child(2) {
+  opacity: 0;
+}
+.burger[aria-expanded=true] span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* --------------------------------------------------------------------------
+   8. МОБИЛЬНАЯ АДАПТАЦИЯ НАВИГАЦИИ
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  .burger {
+    display: flex;
+  }
+  .main-nav {
+    display: none;
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    background: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
+    padding: 1rem;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.06);
+  }
+  .main-nav.is-open {
+    display: block;
+  }
+  .main-nav__list {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.25rem;
+  }
+  .main-nav a {
+    padding: 0.75rem 1rem;
+    border-radius: 6px;
+  }
+  .submenu {
+    position: static;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    box-shadow: none;
+    border: none;
+    padding: 0 0 0 1rem;
+    background: transparent;
+    display: none;
+  }
+  .submenu a {
+    font-size: 0.9rem;
+    padding: 0.5rem 0.75rem;
+  }
+  .has-submenu.is-open > .submenu {
+    display: block;
+  }
+}
+/* --------------------------------------------------------------------------
+   9. FOOTER
+   -------------------------------------------------------------------------- */
+.site-footer {
+  background: #ffffff;
+  border-top: 1px solid #e5e7eb;
+  padding: 1.5rem 0;
+  color: #6b7280;
+  font-size: 0.9rem;
+}
+.site-footer .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.footer-nav {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.footer-nav a {
+  color: #6b7280;
+  font-weight: 500;
+}
+.footer-nav a:hover {
+  color: #2563eb;
+}
+
+@media (max-width: 768px) {
+  .site-footer .container {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+/* --------------------------------------------------------------------------
+   10. БАЗОВАЯ ТИПОГРАФИКА
+   -------------------------------------------------------------------------- */
+h1, h2, h3, h4, h5, h6 {
+  line-height: 1.25;
+  font-weight: 700;
+  color: #1f2937;
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+h2 {
+  font-size: clamp(1.4rem, 3vw, 1.75rem);
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+h3 {
+  font-size: 1.15rem;
+  margin-top: 1.75rem;
+  margin-bottom: 0.75rem;
+}
+
+p {
+  margin-bottom: 1rem;
+}
+p:last-child {
+  margin-bottom: 0;
+}
+
+ul, ol {
+  margin-bottom: 1rem;
+  padding-left: 1.25rem;
+}
+
+/* Маркеры — только в контенте страниц, не в навигации */
+.page ul li,
+.page ol li,
+.section ul li,
+.section ol li,
+.callout ul li,
+.callout ol li,
+.tips-list li,
+.rules-list li,
+.external-links li,
+.ranked-list li {
+  list-style: disc;
+}
+
+.page ol li,
+.section ol li,
+.callout ol li,
+.ranked-list li {
+  list-style: decimal;
+}
+
+/* Навигационные списки — без маркеров */
+.main-nav__list,
+.submenu,
+.footer-nav,
+.breadcrumbs ol,
+.page-nav {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+.main-nav__list li,
+.submenu li,
+.footer-nav li,
+.breadcrumbs ol li,
+.page-nav li {
+  list-style: none;
+  margin: 0;
+}
+
+li {
+  margin-bottom: 0.4rem;
+}
+
+code {
+  font-family: "JetBrains Mono", "Fira Code", monospace;
+  font-size: 0.9em;
+  background: rgba(37, 99, 235, 0.08);
+  color: rgb(7.2829131653%, 29.8599439776%, 79.3837535014%);
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+}
+
+strong {
+  font-weight: 700;
+}
+
+em {
+  font-style: italic;
+}
+
+/* --------------------------------------------------------------------------
+   11. ДОСТУПНОСТЬ
+   -------------------------------------------------------------------------- */
+:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+/* ==========================================================================
+   COMPONENTS — кнопки, карточки, блоки кода, callout, таблицы, FAQ
+   ========================================================================== */
+/* --------------------------------------------------------------------------
+   1. ХЛЕБНЫЕ КРОШКИ
+   -------------------------------------------------------------------------- */
+.breadcrumbs {
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 0.75rem 0;
+  font-size: 0.875rem;
+  margin-bottom: 2rem;
+}
+.breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.breadcrumbs li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  color: #6b7280;
+}
+.breadcrumbs li::after {
+  content: "/";
+  color: #e5e7eb;
+}
+.breadcrumbs li:last-child {
+  color: #1f2937;
+  font-weight: 500;
+}
+.breadcrumbs li:last-child::after {
+  content: none;
+}
+.breadcrumbs li[aria-current=page] {
+  color: #1f2937;
+  font-weight: 500;
+}
+.breadcrumbs a {
+  color: #6b7280;
+}
+.breadcrumbs a:hover {
+  color: #2563eb;
+}
+
+/* --------------------------------------------------------------------------
+   2. ЗАГОЛОВОК И ОБЩИЕ СЕКЦИИ СТРАНИЦЫ
+   -------------------------------------------------------------------------- */
+.page {
+  max-width: 900px;
+  margin: 0 auto;
+}
+.page__header {
+  margin-bottom: 2.5rem;
+}
+.page__header h1 {
+  margin-bottom: 0.75rem;
+}
+.page__section {
+  margin-bottom: 3rem;
+}
+.page__section > h2:first-child {
+  margin-top: 0;
+}
+
+.lead {
+  font-size: 1.125rem;
+  color: #6b7280;
+  line-height: 1.6;
+}
+
+/* --------------------------------------------------------------------------
+   3. HERO-СЕКЦИЯ (главная)
+   -------------------------------------------------------------------------- */
+.hero {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.08) 0%, rgba(37, 99, 235, 0.02) 100%);
+  border-bottom: 1px solid #e5e7eb;
+  padding: 4rem 0;
+  margin-bottom: 3rem;
+}
+@media (max-width: 768px) {
+  .hero {
+    padding: 2.5rem 0;
+  }
+}
+.hero__title {
+  max-width: 720px;
+  margin-bottom: 1.25rem;
+}
+.hero__lead {
+  font-size: 1.15rem;
+  color: #6b7280;
+  max-width: 720px;
+  margin-bottom: 1.75rem;
+  line-height: 1.65;
+}
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   4. КНОПКИ
+   -------------------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.25rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: background 0.2s, color 0.2s, transform 0.15s, box-shadow 0.2s;
+  cursor: pointer;
+}
+.btn:hover {
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+.btn:active {
+  transform: translateY(0);
+}
+.btn--primary {
+  background: #2563eb;
+  color: #fff;
+}
+.btn--primary:hover {
+  background: rgb(7.619047619%, 31.2380952381%, 83.0476190476%);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+}
+.btn--ghost {
+  background: transparent;
+  color: #2563eb;
+  border-color: rgba(37, 99, 235, 0.3);
+}
+.btn--ghost:hover {
+  background: rgba(37, 99, 235, 0.08);
+  color: #2563eb;
+  border-color: #2563eb;
+}
+
+/* --------------------------------------------------------------------------
+   5. ОБЩИЕ СЕКЦИИ ГЛАВНОЙ СТРАНИЦЫ
+   -------------------------------------------------------------------------- */
+.section {
+  padding: 2rem 0;
+}
+.section + .section {
+  border-top: 1px solid #e5e7eb;
+  margin-top: 1rem;
+}
+.section h2 {
+  margin-top: 0;
+}
+
+/* --------------------------------------------------------------------------
+   6. КАРТОЧКИ: ПРЕИМУЩЕСТВА (features)
+   -------------------------------------------------------------------------- */
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  padding: 0;
+  margin: 1.5rem 0 0;
+  list-style: none;
+}
+.features__item {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 1.25rem;
+  margin: 0;
+  list-style: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.features__item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+}
+.features__item h3 {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+  color: #2563eb;
+}
+.features__item p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+
+/* --------------------------------------------------------------------------
+   7. КАРТОЧКИ ЯЗЫКОВ (lang-grid) — c использованием Jeet
+   -------------------------------------------------------------------------- */
+.lang-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 1.5rem;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+.lang-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.07);
+  border-color: rgba(37, 99, 235, 0.35);
+}
+.lang-card:hover .lang-card__icon {
+  transform: scale(1.1);
+}
+.lang-card__icon {
+  width: 40px;
+  height: 40px;
+  display: block;
+  margin-bottom: 0.5rem;
+  transition: transform 0.25s ease;
+  object-fit: contain;
+}
+.lang-card h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  width: 100%;
+}
+.lang-card h3 a {
+  color: #1f2937;
+}
+.lang-card h3 a:hover {
+  color: #2563eb;
+  text-decoration: none;
+}
+.lang-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+
+/* --------------------------------------------------------------------------
+   8. БЛОКИ КОДА (pre / code / .copy-btn)
+   -------------------------------------------------------------------------- */
+pre {
+  position: relative;
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 1.25rem;
+  padding-top: 2.75rem;
+  border-radius: 10px;
+  overflow-x: auto;
+  margin: 1.25rem 0;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+pre code {
+  background: none;
+  color: inherit;
+  padding: 0;
+  font-size: inherit;
+  font-family: "JetBrains Mono", "Fira Code", monospace;
+  white-space: pre;
+}
+
+/* Кнопка "Копировать" (создаётся JS) */
+.copy-btn {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #cbd5e1;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  transition: background 0.2s, color 0.2s;
+  cursor: pointer;
+}
+.copy-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+.copy-btn.is-copied {
+  background: rgba(34, 197, 94, 0.2);
+  color: #86efac;
+  border-color: rgba(34, 197, 94, 0.3);
+}
+
+/* --------------------------------------------------------------------------
+   9. CALLOUT-БЛОКИ
+   -------------------------------------------------------------------------- */
+.callout {
+  border-left: 4px solid #2563eb;
+  background: rgba(37, 99, 235, 0.06);
+  padding: 1rem 1.25rem;
+  border-radius: 0 8px 8px 0;
+  margin: 1.5rem 0;
+  font-size: 0.95rem;
+}
+.callout p:last-child {
+  margin-bottom: 0;
+}
+.callout ul,
+.callout ol {
+  margin: 0.5rem 0 0;
+}
+.callout--info {
+  border-color: #2563eb;
+  background: rgba(37, 99, 235, 0.06);
+}
+.callout--warning {
+  border-color: #f59e0b;
+  background: rgba(245, 158, 11, 0.08);
+}
+.callout--danger {
+  border-color: #ef4444;
+  background: rgba(239, 68, 68, 0.07);
+}
+
+/* --------------------------------------------------------------------------
+   10. ТАБЛИЦЫ
+   -------------------------------------------------------------------------- */
+.table-wrap {
+  overflow-x: auto;
+  margin: 1.25rem 0;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  font-size: 0.9rem;
+  min-width: 480px;
+}
+.data-table caption {
+  caption-side: top;
+  text-align: left;
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+  color: #6b7280;
+  font-size: 0.85rem;
+  background: rgba(37, 99, 235, 0.04);
+  border-bottom: 1px solid #e5e7eb;
+}
+.data-table th,
+.data-table td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid #e5e7eb;
+  vertical-align: top;
+}
+.data-table thead th {
+  background: rgba(37, 99, 235, 0.06);
+  font-weight: 600;
+  color: #1f2937;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.data-table tbody tr:hover {
+  background: rgba(37, 99, 235, 0.03);
+}
+.data-table tbody tr:last-child th, .data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+.data-table tbody th {
+  font-weight: 600;
+  color: #1f2937;
+  white-space: nowrap;
+}
+.data-table code {
+  font-size: 0.85em;
+}
+
+/* --------------------------------------------------------------------------
+   11. СПИСКИ: tips, rules, ranked, pitfalls
+   -------------------------------------------------------------------------- */
+.tips-list,
+.rules-list {
+  padding: 0;
+  margin: 1rem 0;
+  list-style: none;
+}
+.tips-list li,
+.rules-list li {
+  position: relative;
+  padding-left: 1.75rem;
+  margin-bottom: 0.6rem;
+  list-style: none;
+}
+.tips-list li::before,
+.rules-list li::before {
+  content: "→";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #2563eb;
+  font-weight: 700;
+}
+
+.rules-list li::before {
+  content: "✓";
+  color: #22c55e;
+}
+
+.ranked-list {
+  counter-reset: rank;
+  padding: 0;
+  margin: 1rem 0;
+  list-style: none;
+}
+.ranked-list li {
+  position: relative;
+  padding-left: 3rem;
+  margin-bottom: 0.9rem;
+  list-style: none;
+  min-height: 2rem;
+}
+.ranked-list li::before {
+  counter-increment: rank;
+  content: counter(rank);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(37, 99, 235, 0.1);
+  color: #2563eb;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.pitfalls {
+  margin: 1.25rem 0;
+}
+.pitfalls dt {
+  font-weight: 700;
+  color: #1f2937;
+  margin-top: 1rem;
+  padding-left: 0.75rem;
+  border-left: 3px solid #2563eb;
+}
+.pitfalls dt:first-child {
+  margin-top: 0;
+}
+.pitfalls dd {
+  margin: 0.4rem 0 0 1rem;
+  color: #6b7280;
+  font-size: 0.95rem;
+}
+
+/* --------------------------------------------------------------------------
+   12. FAQ (аккордеон)
+   -------------------------------------------------------------------------- */
+.faq {
+  margin-top: 1.5rem;
+  border-top: 1px solid #e5e7eb;
+}
+.faq__item {
+  border-bottom: 1px solid #e5e7eb;
+  transition: background 0.2s;
+}
+.faq__item.is-open {
+  background: rgba(37, 99, 235, 0.03);
+}
+.faq__heading {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+}
+.faq__question {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0.5rem;
+  text-align: left;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1f2937;
+  transition: color 0.2s;
+}
+.faq__question:hover {
+  color: #2563eb;
+}
+.faq__question-text {
+  flex: 1;
+}
+.faq__icon {
+  flex-shrink: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  font-weight: 400;
+  color: #2563eb;
+  transition: transform 0.25s;
+  line-height: 1;
+}
+.faq__item.is-open .faq__icon {
+  transform: rotate(45deg);
+}
+.faq__answer {
+  padding: 0 0.5rem 1.25rem;
+  color: #6b7280;
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+.faq__answer p:last-child {
+  margin-bottom: 0;
+}
+
+/* --------------------------------------------------------------------------
+   13. НАВИГАЦИЯ "ПРЕДЫДУЩАЯ / СЛЕДУЮЩАЯ"
+   -------------------------------------------------------------------------- */
+.page-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 1rem;
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid #e5e7eb;
+}
+.page-nav a {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.75rem 1.25rem;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  color: #1f2937;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.15s;
+}
+.page-nav a:hover {
+  background: #2563eb;
+  color: #fff;
+  border-color: #2563eb;
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+.page-nav__next {
+  margin-left: auto;
+}
+
+@media (max-width: 480px) {
+  .page-nav {
+    flex-direction: column;
+  }
+  .page-nav a {
+    width: 100%;
+    justify-content: center;
+  }
+  .page-nav__next {
+    margin-left: 0;
+  }
+}
+/* --------------------------------------------------------------------------
+   14. КАРТОЧКИ ИНСТРУМЕНТОВ (tools.html)
+   -------------------------------------------------------------------------- */
+.tools-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  padding: 0;
+  margin: 1.5rem 0 0;
+  list-style: none;
+}
+.tools-list > li {
+  margin: 0;
+  list-style: none;
+}
+
+.tool-card {
+  height: 100%;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 1.25rem;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+.tool-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+  border-color: rgba(37, 99, 235, 0.3);
+}
+.tool-card__title {
+  margin: 0 0 0.5rem;
+  font-size: 1.05rem;
+}
+.tool-card__title a {
+  color: #1f2937;
+}
+.tool-card__title a:hover {
+  color: #2563eb;
+  text-decoration: none;
+}
+.tool-card__desc {
+  margin: 0 0 0.75rem;
+  font-size: 0.9rem;
+  color: #6b7280;
+  line-height: 1.55;
+}
+.tool-card__tag {
+  display: inline-block;
+  margin: 0;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #2563eb;
+  background: rgba(37, 99, 235, 0.08);
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+/* --------------------------------------------------------------------------
+   15. СПИСОК ВНЕШНИХ ССЫЛОК
+   -------------------------------------------------------------------------- */
+.external-links {
+  padding: 0;
+  margin: 1rem 0;
+  list-style: none;
+}
+.external-links li {
+  margin-bottom: 0.6rem;
+  list-style: none;
+}
+.external-links li::marker {
+  content: none;
+}
+.external-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0;
+  font-weight: 500;
+}
+.external-links a::after {
+  content: "↗";
+  font-size: 0.85em;
+  color: #6b7280;
+  transition: transform 0.2s, color 0.2s;
+}
+.external-links a:hover::after {
+  color: #2563eb;
+  transform: translate(2px, -2px);
+}
+
+/* --------------------------------------------------------------------------
+   16. АДАПТАЦИЯ
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  .hero {
+    padding: 2.5rem 0;
+  }
+  .page {
+    max-width: 100%;
+  }
+  pre {
+    font-size: 0.8rem;
+    padding: 1rem;
+    padding-top: 2.5rem;
+  }
+}
+/* --------------------------------------------------------------------------
+   17. ВИДЕО-ОБЁРТКА (адаптивная 16:9)
+   -------------------------------------------------------------------------- */
+.video-wrapper {
+  position: relative;
+  padding-bottom: 56.25%;
+  height: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  margin: 1.5rem 0 0.5rem;
+  background: #000;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+.video-wrapper iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.video-caption {
+  font-size: 0.875rem;
+  color: #6b7280;
+  margin: 0;
+}
+.video-caption a {
+  color: #2563eb;
+}
+
+/* ==========================================================================
+   PAGES — точечные стили для отдельных страниц
+   ========================================================================== */
+/* --------------------------------------------------------------------------
+   1. code-compare — сравнение примеров кода на разных языках (compare.html)
+   -------------------------------------------------------------------------- */
+.code-compare {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 1.25rem;
+  margin: 1.5rem 0;
+}
+.code-compare__item {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+}
+.code-compare__item h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+  color: #2563eb;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.code-compare__item h3::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: #2563eb;
+  border-radius: 50%;
+}
+.code-compare__item pre {
+  margin: 0;
+  flex: 1;
+}
+
+@media (max-width: 768px) {
+  .code-compare {
+    grid-template-columns: 1fr;
+  }
+}
+/* --------------------------------------------------------------------------
+   2. syntax.html — таблицы и разделы с примерами
+   -------------------------------------------------------------------------- */
+.syntax-page .page__section h3 {
+  font-size: 1.05rem;
+  color: #1f2937;
+  margin-top: 1.75rem;
+  margin-bottom: 0.5rem;
+  padding-left: 0.75rem;
+  border-left: 3px solid rgba(37, 99, 235, 0.4);
+}
+.syntax-page {
+  /* Ошибки: невалидный / валидный JSON */
+}
+.syntax-page pre code.language-json {
+  /* Подсветка комментариев вида // ❌ и // ✅ */
+  /* Реализуется через нативный syntax highlight или оставлено как есть */
+}
+
+/* --------------------------------------------------------------------------
+   3. tools.html — FAQ и карточки инструментов
+   -------------------------------------------------------------------------- */
+.tools-page .tools-list {
+  margin-bottom: 2.5rem;
+}
+.tools-page .faq {
+  margin-top: 2rem;
+}
+.tools-page .external-links {
+  background: rgba(37, 99, 235, 0.03);
+  border-radius: 10px;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid #e5e7eb;
+}
+.tools-page .external-links li:last-child {
+  margin-bottom: 0;
+}
+
+/* --------------------------------------------------------------------------
+   4. Списки определений (pitfalls на compare.html и java.html)
+   -------------------------------------------------------------------------- */
+.pitfalls {
+  border-left: 3px solid #e5e7eb;
+  padding-left: 1rem;
+}
+.pitfalls dt {
+  border-left: none;
+  padding-left: 0;
+  margin-left: -1rem;
+  padding-left: 1rem;
+  background: linear-gradient(to right, rgba(37, 99, 235, 0.06) 0%, transparent 100%);
+}
+.pitfalls dd {
+  margin-left: 0;
+}
+
+/* --------------------------------------------------------------------------
+   5. Раздел "Шпаргалка" (встречается на нескольких страницах)
+   -------------------------------------------------------------------------- */
+.page__section:has(.tips-list):last-of-type .tips-list {
+  background: rgba(37, 99, 235, 0.03);
+  border: 1px dashed rgba(37, 99, 235, 0.25);
+  border-radius: 10px;
+  padding: 1.25rem 1.25rem 1.25rem 2.5rem;
+  position: relative;
+}
+.page__section:has(.tips-list):last-of-type .tips-list li {
+  padding-left: 0;
+}
+.page__section:has(.tips-list):last-of-type .tips-list li::before {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   6. Отдельные страницы языков — небольшие акценты
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   7. Улучшения типографики на контентных страницах
+   -------------------------------------------------------------------------- */
+.page {
+  /* Буквица / акцентный первый абзац */
+}
+.page .lead + p {
+  font-size: 1.05rem;
+}
+.page {
+  /* Отступы для вложенных списков */
+}
+.page ul ul,
+.page ol ol,
+.page ul ol,
+.page ol ul {
+  margin-top: 0.4rem;
+  margin-bottom: 0.4rem;
+}
+.page {
+  /* Ссылки внутри текста не ломают строку */
+}
+.page p a {
+  word-break: break-word;
+}
+
+/* --------------------------------------------------------------------------
+   8. Мобильные доработки
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  .code-compare__item {
+    padding: 1rem;
+  }
+  .code-compare__item h3 {
+    font-size: 0.95rem;
+  }
+  .external-links {
+    padding: 1rem !important;
+  }
+  .page__section:has(.tips-list):last-of-type .tips-list {
+    padding: 1rem 1rem 1rem 1.25rem;
+  }
+}
+@media (max-width: 480px) {
+  .code-compare {
+    gap: 0.75rem;
+  }
+  .pitfalls {
+    padding-left: 0.75rem;
+  }
+  .pitfalls dt {
+    margin-left: -0.75rem;
+    padding-left: 0.75rem;
+  }
+}
+
+/*# sourceMappingURL=style.css.map */

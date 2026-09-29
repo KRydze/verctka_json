@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Учебный гид по JSON: синтаксис, примеры и работа в JavaScript, Python, Java, C++, PHP.">
+  <meta name="keywords" content="JSON, JavaScript, Python, Java, C++, PHP, парсинг, сериализация">
+  <title>JSON Guide — всё о JSON и работе с ним</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="logo" aria-label="JSON Guide — на главную">
+        <span class="logo__bracket">{</span> JSON Guide <span class="logo__bracket">}</span>
+      </a>
+
+      <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav id="main-nav" class="main-nav" aria-label="Основная навигация">
+        <ul class="main-nav__list">
+          <li><a href="index.html" aria-current="page">Главная</a></li>
+          <li><a href="syntax.html">Синтаксис</a></li>
+          <li class="has-submenu">
+            <a href="#" aria-haspopup="true" aria-expanded="false">Языки</a>
+            <ul class="submenu">
+              <li><a href="js.html">JavaScript</a></li>
+              <li><a href="python.html">Python</a></li>
+              <li><a href="java.html">Java</a></li>
+              <li><a href="cpp.html">C++</a></li>
+              <li><a href="php.html">PHP</a></li>
+            </ul>
+          </li>
+          <li><a href="compare.html">Сравнение</a></li>
+          <li><a href="tools.html">Инструменты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+
+    <section class="hero">
+      <div class="container">
+        <h1 class="hero__title">JSON — универсальный формат обмена данными</h1>
+        <p class="hero__lead">
+          JavaScript Object Notation — текстовый формат, который понимают все современные языки.
+          На этом сайте вы найдёте синтаксис, примеры и практические руководства для JS, Python,
+          Java, C++ и PHP.
+        </p>
+        <p class="hero__actions">
+          <a href="syntax.html" class="btn btn--primary">Изучить синтаксис</a>
+          <a href="compare.html" class="btn btn--ghost">Сравнить языки</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="what-is-json">
+      <div class="container">
+        <h2 id="what-is-json">Что такое JSON?</h2>
+        <p>
+          JSON (JavaScript Object Notation) — лёгкий формат обмена данными, основанный на подмножестве
+          синтаксиса JavaScript. Несмотря на «javascript» в названии, формат не зависит от языка
+          и поддерживается практически везде: от веб-браузеров и мобильных приложений до серверных
+          микросервисов и конфигураций.
+        </p>
+
+        <pre><code class="language-json">{
+  "name": "JSON Guide",
+  "version": 1.0,
+  "topics": ["syntax", "javascript", "python", "java", "cpp", "php"],
+  "active": true
+}</code></pre>
+
+        <aside class="callout callout--info">
+          <strong>Важно:</strong> JSON — это формат <em>данных</em>, а не язык программирования.
+          Он не содержит функций, комментариев и вычислений.
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="why-json">
+      <div class="container">
+        <h2 id="why-json">Зачем нужен JSON?</h2>
+        <ul class="features">
+          <li class="features__item">
+            <h3>Читаемость</h3>
+            <p>Формат легко читается человеком и машиной.</p>
+          </li>
+          <li class="features__item">
+            <h3>Универсальность</h3>
+            <p>Поддерживается всеми популярными языками программирования.</p>
+          </li>
+          <li class="features__item">
+            <h3>Компактность</h3>
+            <p>Меньше XML, быстрее передаётся по сети.</p>
+          </li>
+          <li class="features__item">
+            <h3>Стандартизация</h3>
+            <p>Описание в RFC 8259 и ECMA-404.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="video">
+  <div class="container">
+    <h2 id="video">Видео: основы JSON</h2>
+    <p>
+      Если удобнее воспринимать информацию визуально — посмотрите короткое
+      видео с объяснением основ JSON. Оно поможет закрепить материал
+      перед переходом к практике.
+    </p>
+
+    <div class="video-wrapper">
+      <iframe
+        src="https://rutube.ru/play/embed/b52cbb3aa0542448494152286536648f/"
+        title="Видео: что такое JSON"
+        frameborder="0"
+        allow="clipboard-write; autoplay"
+        allowfullscreen
+        loading="lazy"
+      ></iframe>
+    </div>
+
+    <p class="video-caption">
+      Источник: <a href="https://rutube.ru/video/b52cbb3aa0542448494152286536648f/" rel="noopener noreferrer" target="_blank">RuTube</a>
+    </p>
+  </div>
+</section>
+
+    <section class="section" aria-labelledby="languages">
+      <div class="container">
+        <h2 id="languages">Работа с JSON в разных языках</h2>
+        <p>Выберите язык, чтобы перейти к практическому руководству:</p>
+
+          <div class="lang-grid">
+            <article class="lang-card">
+              <img class="lang-card__icon" src="img/logos/javascript.webp" alt="Логотип JavaScript" width="40" height="40" loading="lazy">
+              <h3><a href="js.html">JavaScript</a></h3>
+              <p>Встроенные <code>JSON.parse()</code> и <code>JSON.stringify()</code>.</p>
+            </article>
+            <article class="lang-card">
+              <img class="lang-card__icon" src="img/logos/python.webp" alt="Логотип Python" width="40" height="40" loading="lazy">
+              <h3><a href="python.html">Python</a></h3>
+              <p>Стандартный модуль <code>json</code>.</p>
+            </article>
+            <article class="lang-card">
+              <img class="lang-card__icon" src="img/logos/java.webp" alt="Логотип Java" width="40" height="40" loading="lazy">
+              <h3><a href="java.html">Java</a></h3>
+              <p>Библиотеки Jackson, Gson, org.json.</p>
+            </article>
+            <article class="lang-card">
+              <img class="lang-card__icon" src="img/logos/cpp.webp" alt="Логотип C++" width="40" height="40" loading="lazy">
+              <h3><a href="cpp.html">C++</a></h3>
+              <p>Библиотека <code>nlohmann/json</code> и RapidJSON.</p>
+            </article>
+            <article class="lang-card">
+              <img class="lang-card__icon" src="img/logos/php.webp" alt="Логотип PHP" width="40" height="40" loading="lazy">
+              <h3><a href="php.html">PHP</a></h3>
+              <p>Функции <code>json_encode()</code> и <code>json_decode()</code>.</p>
+            </article>
+          </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2025 JSON Guide. Учебный проект по фронтенд-разработке.</p>
+      <nav aria-label="Навигация в подвале">
+        <ul class="footer-nav">
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="syntax.html">Синтаксис</a></li>
+          <li><a href="compare.html">Сравнение</a></li>
+          <li><a href="tools.html">Инструменты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

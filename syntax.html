@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Синтаксис JSON: типы данных, объекты, массивы, правила оформления, частые ошибки и примеры.">
+  <meta name="keywords" content="JSON, синтаксис, типы данных, объект, массив, правила, ошибки">
+  <title>Синтаксис JSON — JSON Guide</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="logo" aria-label="JSON Guide — на главную">
+        <span class="logo__bracket">{</span> JSON Guide <span class="logo__bracket">}</span>
+      </a>
+
+      <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav id="main-nav" class="main-nav" aria-label="Основная навигация">
+        <ul class="main-nav__list">
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="syntax.html" aria-current="page">Синтаксис</a></li>
+          <li class="has-submenu">
+            <a href="#" aria-haspopup="true" aria-expanded="false">Языки</a>
+            <ul class="submenu">
+              <li><a href="js.html">JavaScript</a></li>
+              <li><a href="python.html">Python</a></li>
+              <li><a href="java.html">Java</a></li>
+              <li><a href="cpp.html">C++</a></li>
+              <li><a href="php.html">PHP</a></li>
+            </ul>
+          </li>
+          <li><a href="compare.html">Сравнение</a></li>
+          <li><a href="tools.html">Инструменты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <div class="container">
+        <ol>
+          <li><a href="index.html">Главная</a></li>
+          <li aria-current="page">Синтаксис</li>
+        </ol>
+      </div>
+    </nav>
+
+    <article class="page">
+      <div class="container">
+
+        <header class="page__header">
+          <h1>Синтаксис JSON</h1>
+          <p class="lead">
+            JSON строится всего из шести типов значений и строгих правил оформления.
+            В этой статье разберём каждый элемент с примерами и частыми ошибками.
+          </p>
+        </header>
+
+        <section class="page__section" aria-labelledby="types">
+          <h2 id="types">Шесть типов данных</h2>
+          <p>
+            Всё многообразие JSON-документов собирается из шести базовых типов.
+            Всё остальное — их комбинации.
+          </p>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <caption>Типы значений в JSON</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Тип</th>
+                  <th scope="col">Пример</th>
+                  <th scope="col">Описание</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">object</th>
+                  <td><code>{ "key": "value" }</code></td>
+                  <td>Набор пар «ключ — значение» в фигурных скобках</td>
+                </tr>
+                <tr>
+                  <th scope="row">array</th>
+                  <td><code>[1, 2, 3]</code></td>
+                  <td>Упорядоченный список значений в квадратных скобках</td>
+                </tr>
+                <tr>
+                  <th scope="row">string</th>
+                  <td><code>"text"</code></td>
+                  <td>Строка только в двойных кавычках</td>
+                </tr>
+                <tr>
+                  <th scope="row">number</th>
+                  <td><code>42</code>, <code>3.14</code>, <code>-1e5</code></td>
+                  <td>Целые и дробные числа, экспоненциальная запись</td>
+                </tr>
+                <tr>
+                  <th scope="row">boolean</th>
+                  <td><code>true</code> / <code>false</code></td>
+                  <td>Логический тип</td>
+                </tr>
+                <tr>
+                  <th scope="row">null</th>
+                  <td><code>null</code></td>
+                  <td>Отсутствие значения</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <aside class="callout callout--info">
+            <strong>Важно:</strong> в JSON нет дат, функций, регулярных выражений и
+            специальных числовых значений вроде <code>NaN</code> и <code>Infinity</code>.
+            Даты обычно передаются строками в формате ISO 8601.
+          </aside>
+        </section>
+
+        <section class="page__section" aria-labelledby="object">
+          <h2 id="object">Объект</h2>
+          <p>
+            Объект — неупорядоченный набор пар «ключ — значение», заключённый в
+            фигурные скобки <code>{ }</code>. Ключом всегда выступает строка в двойных
+            кавычках, значением — любой из шести типов.
+          </p>
+
+          <pre><code class="language-json">{
+  "id": 1,
+  "title": "Пример объекта",
+  "published": true,
+  "tags": ["json", "syntax"],
+  "author": null
+}</code></pre>
+
+          <p>
+            Пары разделяются запятыми. Пробелы и переводы строк необязательны —
+            они нужны только для читаемости.
+          </p>
+        </section>
+
+        <section class="page__section" aria-labelledby="array">
+          <h2 id="array">Массив</h2>
+          <p>
+            Массив — упорядоченная коллекция значений, заключённая в квадратные
+            скобки <code>[ ]</code>. Элементы могут быть любого типа, включая
+            объекты и другие массивы.
+          </p>
+
+          <pre><code class="language-json">["HTML", "CSS", "JavaScript", "JSON"]</code></pre>
+
+          <p>Массив объектов — самая частая структура в API:</p>
+
+          <pre><code class="language-json">[
+  { "id": 1, "name": "Alice" },
+  { "id": 2, "name": "Bob" }
+]</code></pre>
+        </section>
+
+        <section class="page__section" aria-labelledby="nested">
+          <h2 id="nested">Вложенные структуры</h2>
+          <p>
+            Объекты и массивы можно вкладывать друг в друга на любую глубину.
+            Именно это делает JSON удобным для описания сложных сущностей.
+          </p>
+
+          <pre><code class="language-json">{
+  "user": {
+    "name": "Alice",
+    "skills": ["Python", "SQL"],
+    "address": {
+      "city": "Berlin",
+      "zip": "10115"
+    },
+    "contacts": [
+      { "type": "email", "value": "alice@example.com" },
+      { "type": "phone", "value": "+49 30 123456" }
+    ]
+  }
+}</code></pre>
+        </section>
+
+        <section class="page__section" aria-labelledby="numbers">
+          <h2 id="numbers">Числа</h2>
+          <p>
+            JSON различает только один числовой тип — <code>number</code>. Целые и
+            дробные числа записываются без кавычек.
+          </p>
+
+          <pre><code class="language-json">{
+  "integer": 42,
+  "negative": -17,
+  "float": 3.14,
+  "exponent": 1.2e-5,
+  "zero": 0
+}</code></pre>
+
+          <aside class="callout callout--warning">
+            <strong>Внимание:</strong> числа <code>NaN</code>, <code>Infinity</code>
+            и <code>-Infinity</code> в JSON недопустимы. Если нужно передать
+            «не число», используйте <code>null</code> или строку.
+          </aside>
+        </section>
+
+        <section class="page__section" aria-labelledby="strings">
+          <h2 id="strings">Строки и экранирование</h2>
+          <p>
+            Строки заключаются только в двойные кавычки. Внутри строки можно
+            использовать escape-последовательности:
+          </p>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <caption>Escape-последовательности в JSON</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Последовательность</th>
+                  <th scope="col">Значение</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row"><code>\"</code></th><td>Двойная кавычка</td></tr>
+                <tr><th scope="row"><code>\\</code></th><td>Обратный слеш</td></tr>
+                <tr><th scope="row"><code>\/</code></th><td>Прямой слеш (необязательно)</td></tr>
+                <tr><th scope="row"><code>\b</code></th><td>Backspace</td></tr>
+                <tr><th scope="row"><code>\f</code></th><td>Разрыв страницы</td></tr>
+                <tr><th scope="row"><code>\n</code></th><td>Перевод строки</td></tr>
+                <tr><th scope="row"><code>\r</code></th><td>Возврат каретки</td></tr>
+                <tr><th scope="row"><code>\t</code></th><td>Табуляция</td></tr>
+                <tr><th scope="row"><code>\uXXXX</code></th><td>Unicode-символ (4 hex-цифры)</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <pre><code class="language-json">{
+  "text": "Первая строка\nВторая строка",
+  "quote": "Он сказал: \"Привет\"",
+  "unicode": "\u00A9 2025"
+}</code></pre>
+        </section>
+
+        <section class="page__section" aria-labelledby="rules">
+          <h2 id="rules">Правила оформления</h2>
+          <ul class="rules-list">
+            <li>Ключи и строковые значения — <strong>только в двойных кавычках</strong>.</li>
+            <li>После последнего элемента <strong>нельзя</strong> ставить запятую.</li>
+            <li>Комментарии <strong>не допускаются</strong>.</li>
+            <li>Числа не могут начинаться с нуля (<code>01</code> — ошибка, <code>0.1</code> — норма).</li>
+            <li>Пробелы и переводы строк между токенами допустимы.</li>
+            <li>Кодировка документа — <strong>UTF-8</strong>.</li>
+            <li>Корневой элемент — объект или массив (в старых стандартах — любой тип).</li>
+          </ul>
+        </section>
+
+        <section class="page__section" aria-labelledby="mistakes">
+          <h2 id="mistakes">Частые ошибки</h2>
+
+          <h3>1. Одинарные кавычки</h3>
+          <p>JSON их не признаёт. Только двойные.</p>
+          <pre><code class="language-json">// ❌ Невалидно
+{ 'name': 'Bob' }
+
+// ✅ Валидно
+{ "name": "Bob" }</code></pre>
+
+          <h3>2. Висячая запятая</h3>
+          <pre><code class="language-json">// ❌ Невалидно
+{
+  "a": 1,
+  "b": 2,
+}
+
+// ✅ Валидно
+{
+  "a": 1,
+  "b": 2
+}</code></pre>
+
+          <h3>3. Комментарии</h3>
+          <pre><code class="language-json">// ❌ Невалидно
+{
+  "a": 1 // комментарий
+}</code></pre>
+
+          <h3>4. Ключ без кавычек</h3>
+          <pre><code class="language-json">// ❌ Невалидно
+{ name: "Alice" }
+
+// ✅ Валидно
+{ "name": "Alice" }</code></pre>
+
+          <aside class="callout callout--danger">
+            <strong>Ошибка новичка:</strong> скопировать объект из JavaScript и ожидать,
+            что это валидный JSON. В JS можно <code>{ name: 'Alice' }</code>, в JSON —
+            строго <code>{ "name": "Alice" }</code>.
+          </aside>
+        </section>
+
+        <section class="page__section" aria-labelledby="json5">
+          <h2 id="json5">Что делать с комментариями и запятыми?</h2>
+          <p>
+            Если очень нужны комментарии или «человеческий» синтаксис — используйте
+            расширения JSON:
+          </p>
+
+          <ul class="tips-list">
+            <li>
+              <strong>JSON5</strong> — допускает комментарии, одинарные кавычки,
+              висячие запятые и ключи без кавычек.
+            </li>
+            <li>
+              <strong>JSONC</strong> — JSON с комментариями, используется в конфигах
+              VS Code и TypeScript.
+            </li>
+            <li>
+              <strong>YAML</strong> — другой формат, но решает те же задачи конфигурации.
+            </li>
+          </ul>
+
+          <aside class="callout callout--info">
+            <strong>Совет:</strong> для конфигов приложения выбирайте JSON5/JSONC/YAML,
+            но для обмена данными по сети всегда используйте чистый JSON — его понимают все.
+          </aside>
+        </section>
+
+        <section class="page__section" aria-labelledby="check">
+          <h2 id="check">Как проверить свой JSON</h2>
+          <p>
+            Если сомневаетесь, валиден ли документ, прогоните его через любой валидатор.
+            Полный список — на странице
+            <a href="tools.html">«Инструменты»</a>.
+          </p>
+          <ol>
+            <li>Скопируйте JSON в буфер обмена.</li>
+            <li>Откройте <a href="https://jsonlint.com/" rel="noopener">JSONLint</a>.</li>
+            <li>Вставьте текст и нажмите <em>Validate</em>.</li>
+            <li>Исправьте подсвеченные ошибки.</li>
+          </ol>
+        </section>
+
+        <nav class="page-nav" aria-label="Навигация по страницам">
+          <a href="index.html" class="page-nav__prev">← Главная</a>
+          <a href="js.html" class="page-nav__next">JavaScript →</a>
+        </nav>
+
+      </div>
+    </article>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2025 JSON Guide. Учебный проект по фронтенд-разработке.</p>
+      <nav aria-label="Навигация в подвале">
+        <ul class="footer-nav">
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="syntax.html">Синтаксис</a></li>
+          <li><a href="compare.html">Сравнение</a></li>
+          <li><a href="tools.html">Инструменты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

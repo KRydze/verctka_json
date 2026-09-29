@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Работа с JSON в JavaScript: JSON.parse, JSON.stringify, reviver, replacer, обработка ошибок.">
+  <meta name="keywords" content="JSON, JavaScript, JSON.parse, JSON.stringify, парсинг, сериализация">
+  <title>JSON в JavaScript — JSON Guide</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="logo" aria-label="JSON Guide — на главную">
+        <span class="logo__bracket">{</span> JSON Guide <span class="logo__bracket">}</span>
+      </a>
+
+      <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav id="main-nav" class="main-nav" aria-label="Основная навигация">
+        <ul class="main-nav__list">
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="syntax.html">Синтаксис</a></li>
+          <li class="has-submenu">
+            <a href="#" aria-haspopup="true" aria-expanded="false">Языки</a>
+            <ul class="submenu">
+              <li><a href="js.html" aria-current="page">JavaScript</a></li>
+              <li><a href="python.html">Python</a></li>
+              <li><a href="java.html">Java</a></li>
+              <li><a href="cpp.html">C++</a></li>
+              <li><a href="php.html">PHP</a></li>
+            </ul>
+          </li>
+          <li><a href="compare.html">Сравнение</a></li>
+          <li><a href="tools.html">Инструменты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <div class="container">
+        <ol>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="#">Языки</a></li>
+          <li aria-current="page">JavaScript</li>
+        </ol>
+      </div>
+    </nav>
+
+    <article class="page">
+      <div class="container">
+
+        <header class="page__header">
+          <h1>Работа с JSON в JavaScript</h1>
+          <p class="lead">
+            В JavaScript JSON поддерживается «из коробки» — через глобальный объект
+            <code>JSON</code> с двумя ключевыми методами: <code>parse()</code> и
+            <code>stringify()</code>. Никаких библиотек ставить не нужно.
+          </p>
+        </header>
+
+        <section class="page__section" aria-labelledby="builtin">
+          <h2 id="builtin">Встроенный объект JSON</h2>
+          <p>
+            Объект <code>JSON</code> доступен в любом окружении JavaScript: браузере,
+            Node.js, Deno, Bun. Он предоставляет всего два метода для преобразования
+            данных плюс несколько служебных.
+          </p>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <caption>Методы объекта JSON</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Метод</th>
+                  <th scope="col">Назначение</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row"><code>JSON.parse()</code></th>
+                  <td>Преобразует строку JSON в JavaScript-значение</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>JSON.stringify()</code></th>
+                  <td>Преобразует JavaScript-значение в строку JSON</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="page__section" aria-labelledby="parse">
+          <h2 id="parse">1. Парсинг: JSON.parse()</h2>
+          <p>
+            Метод <code>JSON.parse()</code> принимает строку с валидным JSON и
+            возвращает соответствующий JavaScript-объект, массив или примитив.
+          </p>
+
+          <pre><code class="language-javascript">const text = '{"name": "Alice", "age": 30, "active": true}';
+const user = JSON.parse(text);
+
+console.log(user.name);    // "Alice"
+console.log(user.age);     // 30
+console.log(user.active);  // true
+console.log(typeof user);  // "object"</code></pre>
+
+          <p>
+            Типичный сценарий — обработка ответа от сервера:
+          </p>
+
+          <pre><code class="language-javascript">const response = await fetch('/api/user/1');
+const user = await response.json(); // внутри вызывается JSON.parse
+
+console.log(user.name);</code></pre>
+
+          <aside class="callout callout--info">
+            <strong>Совет:</strong> метод <code>response.json()</code> у объекта
+            <code>Response</code> — это обёртка над <code>JSON.parse</code>.
+            Он асинхронный, потому что сначала читает тело ответа.
+          </aside>
+        </section>
+
+        <section class="page__section" aria-labelledby="stringify">
+          <h2 id="stringify">2. Сериализация: JSON.stringify()</h2>
+          <p>
+            Метод <code>JSON.stringify()</code> делает обратное — превращает
+            JavaScript-значение в строку JSON.
+          </p>
+
+          <pre><code class="language-javascript">const user = { name: "Alice", age: 30, active: true };
+
+const compact = JSON.stringify(user);
+console.log(compact);
+// '{"name":"Alice","age":30,"active":true}'
+
+const pretty = JSON.stringify(user, null, 2);
+console.log(pretty);
+/*
+{
+  "name": "Alice",
+  "age": 30,
+  "active": true
+}
+*/</code></pre>
+
+          <p>Третий аргумент задаёт отступ: число пробелов или строку.</p>
+
+          <pre><code class="language-javascript">JSON.stringify(user, null, 4);       // 4 пробела
+JSON.stringify(user, null, "\t");    // табуляция
+JSON.stringify(user, null, "  ");    // два пробела строкой</code></pre>
+        </section>
+
+        <section class="page__section" aria-labelledby="replacer">
+          <h2 id="replacer">3. Replacer: фильтрация при записи</h2>
+          <p>
+            Второй аргумент <code>stringify</code> — это <em>replacer</em>. Он может быть:
+          </p>
+
+          <ul class="tips-list">
+            <li><strong>массивом строк</strong> — какие ключи включать в результат;</li>
+            <li><strong>функцией</strong> — как преобразовать каждое значение.</li>
+          </ul>
+
+          <h3>Массив ключей</h3>
+          <pre><code class="language-javascript">const user = { name: "Alice", age: 30, password: "secret" };
+
+JSON.stringify(user, ["name", "age"]);
+// '{"name":"Alice","age":30}'</code></pre>
+
+          <h3>Функция-преобразователь</h3>
+          <pre><code class="language-javascript">const user = { name: "Alice", age: 30, password: "secret" };
+
+JSON.stringify(user, (key, value) =&gt; {
+  if (key === "password") return undefined; // пропустить ключ
+  return value;
+});
+// '{"name":"Alice","age":30}'</code></pre>
+
+          <aside class="callout callout--warning">
+            <strong>Обратите внимание:</strong> если функция-replacer возвращает
+            <code>undefined</code>, ключ полностью исчезает из результата.
+            Это удобный способ скрывать пароли и служебные поля.
+          </aside>
+        </section>
+
+        <section class="page__section" aria-labelledby="reviver">
+          <h2 id="reviver">4. Reviver: трансформация при чтении</h2>
+          <p>
+            Второй аргумент <code>JSON.parse()</code> — <em>reviver</em>, функция,
+            вызываемая для каждой пары «ключ — значение». Она позволяет
+            восстановить из строк объекты, которые JSON не поддерживает, — например, даты.
+          </p>
+
+          <pre><code class="language-javascript">const text = '{"created": "2025-01-15T10:00:00Z"}';
+
+const data = JSON.parse(text, (key, value) =&gt; {
+  if (key === "created") return new Date(value);
+  return value;
+});
+
+console.log(data.created instanceof Date); // true
+console.log(data.created.getFullYear());   // 2025</code></pre>
+        </section>
+
+        <section class="page__section" aria-labelledby="errors">
+          <h2 id="errors">5. Обработка ошибок</h2>
+          <p>
+            Если строка не является валидным JSON, <code>JSON.parse()</code>
+            выбрасывает исключение <code>SyntaxError</code>.
+          </p>
+
+          <pre><code class="language-javascript">try {
+  const data = JSON.parse("{ broken json }");
+} catch (error) {
+  console.error("Ошибка парсинга:", error.message);
+  // Ошибка парсинга: Unexpected token 'b', "{ broken json }" is not valid JSON
+}</code></pre>
+
+          <aside class="callout callout--danger">
+            <strong>Никогда не парсите</strong> данные из внешнего источника без
+            <code>try/catch</code>. Один невалидный ответ от сервера может обрушить
+            всё приложение.
+          </aside>
+        </section>
+
+        <section class="page__section" aria-labelledby="unsupported">
+          <h2 id="unsupported">Что не сериализуется</h2>
+          <p>
+            Не все JavaScript-значения могут быть представлены в JSON.
+            Некоторые типы просто исчезают или превращаются в <code>null</code>.
+          </p>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <caption>Поведение JSON.stringify() с разными типами</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Значение JS</th>
+                  <th scope="col">Результат в JSON</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row"><code>undefined</code></th><td>Ключ пропускается (в массиве → <code>null</code>)</td></tr>
+                <tr><th scope="row"><code>function</code></th><td>Ключ пропускается</td></tr>
+                <tr><th scope="row"><code>Symbol</code></th><td>Ключ пропускается</td></tr>
+                <tr><th scope="row"><code>Date</code></th><td>ISO-строка через <code>toISOString()</code></td></tr>
+                <tr><th scope="row"><code>Infinity</code>, <code>NaN</code></th><td><code>null</code></td></tr>
+                <tr><th scope="row"><code>BigInt</code></th><td>Исключение <code>TypeError</code></td></tr>
+                <tr><th scope="row">Циклические ссылки</th><td>Исключение <code>TypeError</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <pre><code class="language-javascript">const obj = {
+  name: "Alice",
+  greet: () =&gt; "hi",       // функция пропадёт
+  age: undefined,           // пропадёт
+  score: Infinity,          // станет null
+  created: new Date()       // станет строкой
+};
+
+console.log(JSON.stringify(obj));
+// '{"name":"Alice","score":null,"created":"2025-01-15T10:00:00.000Z"}'</code></pre>
+        </section>
+
+        <section class="page__section" aria-labelledby="clone">
+          <h2 id="clone">6. Клонирование объектов</h2>
+          <p>
+            Классический трюк: <code>JSON.parse(JSON.stringify(obj))</code> даёт
+            глубокую копию. Работает только для JSON-совместимых данных.
+          </p>
+
+          <pre><code class="language-javascript">const original = { name: "Alice", tags: ["js", "json"] };
+const copy = JSON.parse(JSON.stringify(original));
+
+copy.tags.push("clone");
+
+console.log(original.tags); // ["js", "json"] — не изменился
+console.log(copy.tags);     // ["js", "json", "clone"]</code></pre>
+
+          <aside class="callout callout--info">
+            <strong>Современная альтернатива:</strong> <code>structuredClone()</code>
+            умеет копировать <code>Date</code>, <code>Map</code>, <code>Set</code>,
+            <code>ArrayBuffer</code> и корректно обрабатывает циклические ссылки.
+          </aside>
+        </section>
+
+        <section class="page__section" aria-labelledby="bigint">
+          <h2 id="bigint">7. BigInt и большие числа</h2>
+          <p>
+            <code>JSON.stringify()</code> не умеет сериализовать <code>BigInt</code> —
+            выбрасывает <code>TypeError</code>. Обходить можно через
+            <code>replacer</code>:
+          </p>
+
+          <pre><code class="language-javascript">const data = { id: 9007199254740993n };
+
+JSON.stringify(data, (key, value) =&gt;
+  typeof value === "bigint" ? value.toString() : value
+);
+// '{"id":"9007199254740993"}'</code></pre>
+        </section>
+
+        <section class="page__section" aria-labelledby="cheatsheet">
+          <h2 id="cheatsheet">Шпаргалка</h2>
+          <ul class="tips-list">
+            <li><code>JSON.parse(str)</code> — строка → объект.</li>
+            <li><code>JSON.stringify(obj)</code> — объект → строка.</li>
+            <li><code>JSON.stringify(obj, null, 2)</code> — красивая строка с отступами.</li>
+            <li><code>try/catch</code> — обязательная защита вокруг <code>parse</code>.</li>
+            <li><code>structuredClone()</code> — современная замена «джейсон-клона».</li>
+            <li>Функции, <code>undefined</code> и <code>Symbol</code> при сериализации теряются.</li>
+          </ul>
+        </section>
+
+        <nav class="page-nav" aria-label="Навигация по страницам">
+          <a href="syntax.html" class="page-nav__prev">← Синтаксис</a>
+          <a href="python.html" class="page-nav__next">Python →</a>
+        </nav>
+
+      </div>
+    </article>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2025 JSON Guide. Учебный проект по фронтенд-разработке.</p>
+      <nav aria-label="Навигация в подвале">
+        <ul class="footer-nav">
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="syntax.html">Синтаксис</a></li>
+          <li><a href="compare.html">Сравнение</a></li>
+          <li><a href="tools.html">Инструменты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "json-site",
+  "version": "1.0.0",
+  "description": "Учебный проект: сайт о JSON",
+  "scripts": {
+    "sass": "sass scss/style.scss css/style.css --watch",
+    "build": "sass scss/style.scss css/style.css --style=compressed --no-source-map"
+  },
+  "devDependencies": {
+    "jeet": "^7.2.0",
+    "sass": "^1.105.0"
+  }
+}

@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Работа с JSON в C++: библиотека nlohmann/json, RapidJSON, парсинг, сериализация, работа с файлами, обработка ошибок.">
+  <meta name="keywords" content="JSON, C++, nlohmann, RapidJSON, парсинг, сериализация, header-only">
+  <title>JSON в C++ — JSON Guide</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="logo" aria-label="JSON Guide — на главную">
+        <span class="logo__bracket">{</span> JSON Guide <span class="logo__bracket">}</span>
+      </a>
+
+      <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav id="main-nav" class="main-nav" aria-label="Основная навигация">
+        <ul class="main-nav__list">
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="syntax.html">Синтаксис</a></li>
+          <li class="has-submenu">
+            <a href="#" aria-haspopup="true" aria-expanded="false">Языки</a>
+            <ul class="submenu">
+              <li><a href="js.html">JavaScript</a></li>
+              <li><a href="python.html">Python</a></li>
+              <li><a href="java.html">Java</a></li>
+              <li><a href="cpp.html" aria-current="page">C++</a></li>
+              <li><a href="php.html">PHP</a></li>
+            </ul>
+          </li>
+          <li><a href="compare.html">Сравнение</a></li>
+          <li><a href="tools.html">Инструменты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <div class="container">
+        <ol>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="#">Языки</a></li>
+          <li aria-current="page">C++</li>
+        </ol>
+      </div>
+    </nav>
+
+    <article class="page">
+      <div class="container">
+
+        <header class="page__header">
+          <h1>Работа с JSON в C++</h1>
+          <p class="lead">
+            В C++ JSON не входит в стандартную библиотеку. Наиболее удобный вариант —
+            header-only библиотека <strong>nlohmann/json</strong>, для высоких
+            нагрузок — <strong>RapidJSON</strong>. Разберём оба подхода.
+          </p>
+        </header>
+
+        <section class="page__section" aria-labelledby="libraries">
+          <h2 id="libraries">1. Выбор библиотеки</h2>
+          <p>
+            В C++ нет «официальной» библиотеки для JSON, но есть несколько
+            устоявшихся решений с разными компромиссами.
+          </p>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <caption>Популярные JSON-библиотеки для C++</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Библиотека</th>
+                  <th scope="col">Тип</th>
+                  <th scope="col">Особенность</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">nlohmann/json</th>
+                  <td>Header-only</td>
+                  <td>Самый удобный API, современный C++</td>
+                </tr>
+                <tr>
+                  <th scope="row">RapidJSON</th>
+                  <td>Требует сборки</td>
+                  <td>Максимальная скорость и минимум аллокаций</td>
+                </tr>
+                <tr>
+                  <th scope="row">Boost.JSON</th>
+                  <td>Часть Boost</td>
+                  <td>Если проект уже использует Boost</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <aside class="callout callout--info">
+            <strong>Рекомендация:</strong> начните с <code>nlohmann/json</code>.
+            Только если упрётесь в производительность, переходите на RapidJSON.
+          </aside>
+        </section>
+
+        <section class="page__section" aria-labelledby="install">
+          <h2 id="install">2. Подключение nlohmann/json</h2>
+          <p>
+            Библиотека состоит из одного заголовочного файла <code>json.hpp</code>.
+            Способы установки:
+          </p>
+
+          <ul class="tips-list">
+            <li>
+              <strong>Вручную:</strong> скачать <code>json.hpp</code>
+              с GitHub-репозитория и положить в проект.
+            </li>
+            <li>
+              <strong>Через vcpkg:</strong> <code>vcpkg install nlohmann-json</code>.
+            </li>
+            <li>
+              <strong>Через Conan:</strong> <code>conan install nlohmann_json/3.11.3</code>.
+            </li>
+            <li>
+              <strong>Через CMake FetchContent:</strong> загрузка прямо в сборке.
+            </li>
+          </ul>
+
+          <p>Подключение в коде:</p>
+
+          <pre><code class="language-cpp">#include &lt;nlohmann/json.hpp&gt;
+
+using json = nlohmann::json; // короткий псевдоним</code></pre>
+
+          <aside class="callout callout--info">
+            <strong>Совет:</strong> псевдоним <code>json</code> экономит время.
+            Без него пришлось бы каждый раз писать <code>nlohmann::json</code>.
+          </aside>
+        </section>
+
+        <section class="page__section" aria-labelledby="parse">
+          <h2 id="parse">3. Парсинг строки</h2>
+          <p>
+            Функция <code>json::parse()</code> принимает строку и возвращает объект
+            <code>json</code>. Доступ к полям — через оператор <code>[]</code>.
+          </p>
+
+          <pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;nlohmann/json.hpp&gt;
+
+using json = nlohmann::json;
+
+int main() {
+    std::string text = R"({"name":"Alice","age":30})";
+
+    json data = json::parse(text);
+
+    std::string name = data["name"];
+    int age = data["age"];
+
+    std::cout &lt;&lt; name &lt;&lt; " " &lt;&lt; age &lt;&lt; std::endl;
+    // Alice 30
+}</code></pre>
+
+          <h3>Raw string literals</h3>
+          <p>
+            В C++ удобно использовать <em>raw string literals</em> —
+            строки в <code>R"( ... )"</code>. Внутри них не нужно экранировать
+            кавычки и обратные слеши, что идеально для JSON.
+          </p>
+
+          <pre><code class="language-cpp">std::string text = R"({"name":"Alice","age":30})";</code></pre>
+
+          <p>Без raw-строки то же самое выглядело бы так:</p>
+
+          <pre><code class="language-cpp">std::string text = "{\"name\":\"Alice\",\"age\":30}";</code></pre>
+        </section>
+
+        <section class="page__section" aria-labelledby="create">
+          <h2 id="create">4. Создание JSON-объекта</h2>
+          <p>
+            JSON-объект можно создать прямо из initializer list — так же,
+            как обычный <code>std::map</code>.
+          </p>
+
+          <pre><code class="language-cpp">json user = {
+    {"name", "Alice"},
+    {"age", 30},
+    {"active", true},
+    {"skills", {"C++", "Python", "SQL"}}
+};</code></pre>
+
+          <p>Добавление полей «на лету»:</p>
+
+          <pre><code class="language-cpp">json user;
+user["name"] = "Alice";
+user["age"] = 30;
+user["skills"] = json::array({"C++", "Python"});</code></pre>
+
+          <h3>Доступ к массивам</h3>
+
+          <pre><code class="language-cpp">json data = json::parse(R"({"tags":["a","b","c"]})");
+
+// Перебор
+for (const auto&amp; tag : data["tags"]) {
+    std::cout &lt;&lt; tag &lt;&lt; std::endl;
+}
+
+// По индексу
+std::string first = data["tags"][0];</code></pre>
+        </section>
+
+        <section class="page__section" aria-labelledby="serialize">
+          <h2 id="serialize">5. Сериализация</h2>
+          <p>
+            Метод <code>dump()</code> превращает объект <code>json</code> в строку.
+            Аргумент задаёт отступ.
+          </p>
+
+          <pre><code class="language-cpp">json user = {
+    {"name", "Alice"},
+    {"age", 30}
+};
+
+// Компактно
+std::string compact = user.dump();
+// {"age":30,"name":"Alice"}
+
+// С отступом в 2 пробела
+std::string pretty = user.dump(2);
+// {
+//   "age": 30,
+//   "name": "Alice"
+// }</code></pre>
+
+          <aside class="callout callout--warning">
+            <strong>Обратите внимание:</strong> по умолчанию nlohmann/json
+            сортирует ключи по алфавиту — это поведение <code>std::map</code>.
+            Если порядок важен, используйте <code>nlohmann::ordered_json</code>.
+          </aside>
+        </section>
+
+        <section class="page__section" aria-labelledby="file">
+          <h2 id="file">6. Работа с файлами</h2>
+          <p>
+            Библиотека поддерживает потоковый ввод-вывод через операторы
+            <code>&gt;&gt;</code> и <code>&lt;&lt;</code>.
+          </p>
+
+          <pre><code class="language-cpp">#include &lt;fstream&gt;
+#include &lt;nlohmann/json.hpp&gt;
+
+using json = nlohmann::json;
+
+int main() {
+    // Чтение
+    std::ifstream in("data.json");
+    json data;
+    in &gt;&gt; data;
+
+    // Изменение
+    data["processed"] = true;
+
+    // Запись
+    std::ofstream out("copy.json");
+    out &lt;&lt; data.dump(2);
+}</code></pre>
+
+          <h3>Явная обработка ошибок открытия</h3>
+
+          <pre><code class="language-cpp">std::ifstream in("data.json");
+
+if (!in.is_open()) {
+    std::cerr &lt;&lt; "Не удалось открыть файл" &lt;&lt; std::endl;
+    return 1;
+}
+
+json data;
+try {
+    in &gt;&gt; data;
+} catch (const json::parse_error&amp; e) {
+    std::cerr &lt;&lt; "Ошибка парсинга: " &lt;&lt; e.what() &lt;&lt; std::endl;
+}</code></pre>
+        </section>
+
+        <section class="page__section" aria-labelledby="types">
+          <h2 id="types">7. Преобразование типов</h2>
+          <p>
+            Библиотека автоматически конвертирует JSON-значения в стандартные
+            типы C++ и обратно.
+          </p>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <caption>Соответствие JSON и C++ в nlohmann/json</caption>
+              <thead>
+                <tr>
+                  <th scope="col">JSON</th>
+                  <th scope="col">C++</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">object</th><td><code>nlohmann::json</code> (по умолчанию <code>std::map</code>)</td></tr>
+                <tr><th scope="row">array</th><td><code>std::vector</code></td></tr>
+                <tr><th scope="row">string</th><td><code>std::string</code></td></tr>
+                <tr><th scope="row">number (int)</th><td><code>int</code>, <code>int64_t</code></td></tr>
+                <tr><th scope="row">number (float)</th><td><code>double</code></td></tr>
+                <tr><th scope="row">boolean</th><td><code>bool</code></td></tr>
+                <tr><th scope="row">null</th><td><code>nullptr</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Явное преобразование</h3>
+
+          <pre><code class="language-cpp">json data = json::parse(R"({"count":"42"})");
+
+// Если тип не совпадает — исключение
+int n = data["count"].get&lt;int&gt;(); // ошибка: строка не число
+
+// Правильно — сначала привести строку к числу
+int m = std::stoi(data["count"].get&lt;std::string&gt;());</code></pre>
+
+          <h3>Сериализация своих классов</h3>
+
+          <pre><code class="language-cpp">struct User {
+    std::string name;
+    int age;
+};
+
+void to_json(json&amp; j, const User&amp; u) {
+    j = json{{"name", u.name}, {"age", u.age}};
+}
+
+void from_json(const json&amp; j, User&amp; u) {
+    j.at("name").get_to(u.name);
+    j.at("age").get_to(u.age);
+}
+
+// Теперь работает
+User u{"Alice", 30};
+json j = u;
+User back = j.get&lt;User&gt;();</code></pre>
+        </section>
+
+        <section class="page__section" aria-labelledby="errors">
+          <h2 id="errors">8. Обработка ошибок</h2>
+          <p>
+            У nlohmann/json три основных класса исключений:
+          </p>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <caption>Исключения nlohmann/json</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Исключение</th>
+                  <th scope="col">Когда возникает</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row"><code>json::parse_error</code></th>
+                  <td>Синтаксическая ошибка при парсинге</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>json::type_error</code></th>
+                  <td>Несоответствие типа (например, <code>get&lt;int&gt;</code> для строки)</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>json::out_of_range</code></th>
+                  <td>Обращение к отсутствующему ключу через <code>.at()</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;nlohmann/json.hpp&gt;
+
+using json = nlohmann::json;
+
+int main() {
+    try {
+        auto data = json::parse("{ broken }");
+    } catch (const json::parse_error&amp; e) {
+        std::cerr &lt;&lt; "Ошибка парсинга: " &lt;&lt; e.what() &lt;&lt; std::endl;
+        std::cerr &lt;&lt; "Позиция: " &lt;&lt; e.byte &lt;&lt; std::endl;
+    } catch (const json::exception&amp; e) {
+        std::cerr &lt;&lt; "Общая ошибка JSON: " &lt;&lt; e.what() &lt;&lt; std::endl;
+    }
+}</code></pre>
+
+          <aside class="callout callout--danger">
+            <strong>Никогда</strong> не используйте <code>data["key"]</code>
+            для чтения — если ключа нет, оператор создаст его с null-значением.
+            Для чтения применяйте <code>.at("key")</code> или
+            <code>.contains("key")</code>.
+          </aside>
+        </section>
+
+        <section class="page__section" aria-labelledby="rapidjson">
+          <h2 id="rapidjson">9. RapidJSON — когда нужна скорость</h2>
+          <p>
+            Если парсинг — узкое место, используйте <a href="https://rapidjson.org/" rel="noopener">RapidJSON</a>.
+            Он работает через SAX и DOM API, поддерживает in-situ парсинг
+            (без аллокаций) и SIMD.
+          </p>
+
+          <pre><code class="language-cpp">#include "rapidjson/document.h"
+#include "rapidjson/stringbuffer.h"
+#include "rapidjson/writer.h"
+
+using namespace rapidjson;
+
+int main() {
+    const char* json = R"({"name":"Alice","age":30})";
+
+    Document doc;
+    doc.Parse(json);
+
+    if (doc.HasParseError()) {
+        std::cerr &lt;&lt; "Ошибка парсинга" &lt;&lt; std::endl;
+        return 1;
+    }
+
+    std::string name = doc["name"].GetString();
+    int age = doc["age"].GetInt();
+
+    // Сериализация
+    StringBuffer buffer;
+    Writer&lt;StringBuffer&gt; writer(buffer);
+    doc.Accept(writer);
+
+    std::cout &lt;&lt; buffer.GetString() &lt;&lt; std::endl;
+}</code></pre>
+
+          <aside class="callout callout--info">
+            <strong>Сравнение:</strong> RapidJSON в 2–5 раз быстрее nlohmann/json
+            на больших документах, но требует больше кода и осторожности
+            с памятью.
+          </aside>
+        </section>
+
+        <section class="page__section" aria-labelledby="cheatsheet">
+          <h2 id="cheatsheet">Шпаргалка</h2>
+          <ul class="tips-list">
+            <li><code>#include &lt;nlohmann/json.hpp&gt;</code> — подключение.</li>
+            <li><code>using json = nlohmann::json;</code> — короткий псевдоним.</li>
+            <li><code>json::parse(str)</code> — парсинг строки.</li>
+            <li><code>j.dump(2)</code> — сериализация с отступом.</li>
+            <li><code>j.at("key")</code> — безопасное чтение поля.</li>
+            <li><code>j.contains("key")</code> — проверка наличия ключа.</li>
+            <li>Raw string <code>R"(...)"</code> — удобно для JSON-строк.</li>
+            <li><code>nlohmann::ordered_json</code> — сохраняет порядок ключей.</li>
+            <li><code>to_json</code> / <code>from_json</code> — для своих классов.</li>
+          </ul>
+        </section>
+
+        <nav class="page-nav" aria-label="Навигация по страницам">
+          <a href="java.html" class="page-nav__prev">← Java</a>
+          <a href="php.html" class="page-nav__next">PHP →</a>
+        </nav>
+
+      </div>
+    </article>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2025 JSON Guide. Учебный проект по фронтенд-разработке.</p>
+      <nav aria-label="Навигация в подвале">
+        <ul class="footer-nav">
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="syntax.html">Синтаксис</a></li>
+          <li><a href="compare.html">Сравнение</a></li>
+          <li><a href="tools.html">Инструменты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
