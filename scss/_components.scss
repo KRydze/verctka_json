@@ -1,0 +1,808 @@
+/* ==========================================================================
+   COMPONENTS — кнопки, карточки, блоки кода, callout, таблицы, FAQ
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. ХЛЕБНЫЕ КРОШКИ
+   -------------------------------------------------------------------------- */
+.breadcrumbs {
+  background: $color-surface;
+  border-bottom: 1px solid $color-border;
+  padding: 0.75rem 0;
+  font-size: 0.875rem;
+  margin-bottom: 2rem;
+
+  ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    color: $color-muted;
+
+    &::after {
+      content: "/";
+      color: $color-border;
+    }
+
+    &:last-child {
+      color: $color-text;
+      font-weight: 500;
+
+      &::after { content: none; }
+    }
+
+    &[aria-current="page"] {
+      color: $color-text;
+      font-weight: 500;
+    }
+  }
+
+  a {
+    color: $color-muted;
+
+    &:hover {
+      color: $color-accent;
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. ЗАГОЛОВОК И ОБЩИЕ СЕКЦИИ СТРАНИЦЫ
+   -------------------------------------------------------------------------- */
+.page {
+  max-width: 900px;
+  margin: 0 auto;
+
+  &__header {
+    margin-bottom: 2.5rem;
+
+    h1 {
+      margin-bottom: 0.75rem;
+    }
+  }
+
+  &__section {
+    margin-bottom: 3rem;
+
+    > h2:first-child {
+      margin-top: 0;
+    }
+  }
+}
+
+.lead {
+  font-size: 1.125rem;
+  color: $color-muted;
+  line-height: 1.6;
+}
+
+/* --------------------------------------------------------------------------
+   3. HERO-СЕКЦИЯ (главная)
+   -------------------------------------------------------------------------- */
+.hero {
+  background: linear-gradient(135deg, rgba($color-accent, 0.08) 0%, rgba($color-accent, 0.02) 100%);
+  border-bottom: 1px solid $color-border;
+  padding: 4rem 0;
+  margin-bottom: 3rem;
+
+  @media (max-width: $bp-md) {
+    padding: 2.5rem 0;
+  }
+
+  &__title {
+    max-width: 720px;
+    margin-bottom: 1.25rem;
+  }
+
+  &__lead {
+    font-size: 1.15rem;
+    color: $color-muted;
+    max-width: 720px;
+    margin-bottom: 1.75rem;
+    line-height: 1.65;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. КНОПКИ
+   -------------------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.25rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: background 0.2s, color 0.2s, transform 0.15s, box-shadow 0.2s;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: none;
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  &--primary {
+    background: $color-accent;
+    color: #fff;
+
+    &:hover {
+      background: darken($color-accent, 8%);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba($color-accent, 0.25);
+    }
+  }
+
+  &--ghost {
+    background: transparent;
+    color: $color-accent;
+    border-color: rgba($color-accent, 0.3);
+
+    &:hover {
+      background: rgba($color-accent, 0.08);
+      color: $color-accent;
+      border-color: $color-accent;
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   5. ОБЩИЕ СЕКЦИИ ГЛАВНОЙ СТРАНИЦЫ
+   -------------------------------------------------------------------------- */
+.section {
+  padding: 2rem 0;
+
+  & + & {
+    border-top: 1px solid $color-border;
+    margin-top: 1rem;
+  }
+
+  h2 {
+    margin-top: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   6. КАРТОЧКИ: ПРЕИМУЩЕСТВА (features)
+   -------------------------------------------------------------------------- */
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  padding: 0;
+  margin: 1.5rem 0 0;
+  list-style: none;
+
+  &__item {
+    background: $color-surface;
+    border: 1px solid $color-border;
+    border-radius: 10px;
+    padding: 1.25rem;
+    margin: 0;
+    list-style: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+
+    &:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+    }
+
+    h3 {
+      margin-top: 0;
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+      color: $color-accent;
+    }
+
+    p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: $color-muted;
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   7. КАРТОЧКИ ЯЗЫКОВ (lang-grid) — c использованием Jeet
+   -------------------------------------------------------------------------- */
+.lang-card {
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: 12px;
+  padding: 1.5rem;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.07);
+    border-color: rgba($color-accent, 0.35);
+
+    .lang-card__icon {
+      transform: scale(1.1);
+    }
+  }
+
+  &__icon {
+    width: 40px;
+    height: 40px;
+    display: block;
+    margin-bottom: 0.5rem;
+    transition: transform 0.25s ease;
+    object-fit: contain;
+  }
+
+  h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    width: 100%;
+
+    a {
+      color: $color-text;
+
+      &:hover {
+        color: $color-accent;
+        text-decoration: none;
+      }
+    }
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: $color-muted;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   8. БЛОКИ КОДА (pre / code / .copy-btn)
+   -------------------------------------------------------------------------- */
+pre {
+  position: relative;
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 1.25rem;
+  padding-top: 2.75rem;
+  border-radius: 10px;
+  overflow-x: auto;
+  margin: 1.25rem 0;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+
+  code {
+    background: none;
+    color: inherit;
+    padding: 0;
+    font-size: inherit;
+    font-family: $font-mono;
+    white-space: pre;
+  }
+}
+
+/* Кнопка "Копировать" (создаётся JS) */
+.copy-btn {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #cbd5e1;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  transition: background 0.2s, color 0.2s;
+  cursor: pointer;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+  }
+
+  &.is-copied {
+    background: rgba(34, 197, 94, 0.2);
+    color: #86efac;
+    border-color: rgba(34, 197, 94, 0.3);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   9. CALLOUT-БЛОКИ
+   -------------------------------------------------------------------------- */
+.callout {
+  border-left: 4px solid $color-accent;
+  background: rgba($color-accent, 0.06);
+  padding: 1rem 1.25rem;
+  border-radius: 0 8px 8px 0;
+  margin: 1.5rem 0;
+  font-size: 0.95rem;
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+
+  ul,
+  ol {
+    margin: 0.5rem 0 0;
+  }
+
+  &--info {
+    border-color: $color-accent;
+    background: rgba($color-accent, 0.06);
+  }
+
+  &--warning {
+    border-color: #f59e0b;
+    background: rgba(245, 158, 11, 0.08);
+  }
+
+  &--danger {
+    border-color: #ef4444;
+    background: rgba(239, 68, 68, 0.07);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   10. ТАБЛИЦЫ
+   -------------------------------------------------------------------------- */
+.table-wrap {
+  overflow-x: auto;
+  margin: 1.25rem 0;
+  border-radius: 10px;
+  border: 1px solid $color-border;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: $color-surface;
+  font-size: 0.9rem;
+  min-width: 480px;
+
+  caption {
+    caption-side: top;
+    text-align: left;
+    padding: 0.75rem 1rem;
+    font-weight: 600;
+    color: $color-muted;
+    font-size: 0.85rem;
+    background: rgba($color-accent, 0.04);
+    border-bottom: 1px solid $color-border;
+  }
+
+  th,
+  td {
+    padding: 0.75rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid $color-border;
+    vertical-align: top;
+  }
+
+  thead th {
+    background: rgba($color-accent, 0.06);
+    font-weight: 600;
+    color: $color-text;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  tbody tr {
+    &:hover {
+      background: rgba($color-accent, 0.03);
+    }
+
+    &:last-child th,
+    &:last-child td {
+      border-bottom: none;
+    }
+  }
+
+  tbody th {
+    font-weight: 600;
+    color: $color-text;
+    white-space: nowrap;
+  }
+
+  code {
+    font-size: 0.85em;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   11. СПИСКИ: tips, rules, ranked, pitfalls
+   -------------------------------------------------------------------------- */
+.tips-list,
+.rules-list {
+  padding: 0;
+  margin: 1rem 0;
+  list-style: none;
+
+  li {
+    position: relative;
+    padding-left: 1.75rem;
+    margin-bottom: 0.6rem;
+    list-style: none;
+
+    &::before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: $color-accent;
+      font-weight: 700;
+    }
+  }
+}
+
+.rules-list {
+  li::before {
+    content: "✓";
+    color: #22c55e;
+  }
+}
+
+.ranked-list {
+  counter-reset: rank;
+  padding: 0;
+  margin: 1rem 0;
+  list-style: none;
+
+  li {
+    position: relative;
+    padding-left: 3rem;
+    margin-bottom: 0.9rem;
+    list-style: none;
+    min-height: 2rem;
+
+    &::before {
+      counter-increment: rank;
+      content: counter(rank);
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 2rem;
+      height: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba($color-accent, 0.1);
+      color: $color-accent;
+      border-radius: 50%;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+  }
+}
+
+.pitfalls {
+  margin: 1.25rem 0;
+
+  dt {
+    font-weight: 700;
+    color: $color-text;
+    margin-top: 1rem;
+    padding-left: 0.75rem;
+    border-left: 3px solid $color-accent;
+  }
+
+  dt:first-child {
+    margin-top: 0;
+  }
+
+  dd {
+    margin: 0.4rem 0 0 1rem;
+    color: $color-muted;
+    font-size: 0.95rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   12. FAQ (аккордеон)
+   -------------------------------------------------------------------------- */
+.faq {
+  margin-top: 1.5rem;
+  border-top: 1px solid $color-border;
+
+  &__item {
+    border-bottom: 1px solid $color-border;
+    transition: background 0.2s;
+
+    &.is-open {
+      background: rgba($color-accent, 0.03);
+    }
+  }
+
+  &__heading {
+    margin: 0;
+    font-size: inherit;
+    font-weight: inherit;
+  }
+
+  &__question {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 0.5rem;
+    text-align: left;
+    font-size: 1rem;
+    font-weight: 600;
+    color: $color-text;
+    transition: color 0.2s;
+
+    &:hover {
+      color: $color-accent;
+    }
+  }
+
+  &__question-text {
+    flex: 1;
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    width: 1.5rem;
+    height: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: $color-accent;
+    transition: transform 0.25s;
+    line-height: 1;
+  }
+
+  &__item.is-open &__icon {
+    transform: rotate(45deg);
+  }
+
+  &__answer {
+    padding: 0 0.5rem 1.25rem;
+    color: $color-muted;
+    font-size: 0.95rem;
+    line-height: 1.65;
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   13. НАВИГАЦИЯ "ПРЕДЫДУЩАЯ / СЛЕДУЮЩАЯ"
+   -------------------------------------------------------------------------- */
+.page-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 1rem;
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid $color-border;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.75rem 1.25rem;
+    border-radius: 8px;
+    background: $color-surface;
+    border: 1px solid $color-border;
+    color: $color-text;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.15s;
+
+    &:hover {
+      background: $color-accent;
+      color: #fff;
+      border-color: $color-accent;
+      text-decoration: none;
+      transform: translateY(-2px);
+    }
+  }
+
+  &__next {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: $bp-sm) {
+  .page-nav {
+    flex-direction: column;
+
+    a {
+      width: 100%;
+      justify-content: center;
+    }
+
+    &__next {
+      margin-left: 0;
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   14. КАРТОЧКИ ИНСТРУМЕНТОВ (tools.html)
+   -------------------------------------------------------------------------- */
+.tools-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  padding: 0;
+  margin: 1.5rem 0 0;
+  list-style: none;
+
+  > li {
+    margin: 0;
+    list-style: none;
+  }
+}
+
+.tool-card {
+  height: 100%;
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: 12px;
+  padding: 1.25rem;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+    border-color: rgba($color-accent, 0.3);
+  }
+
+  &__title {
+    margin: 0 0 0.5rem;
+    font-size: 1.05rem;
+
+    a {
+      color: $color-text;
+
+      &:hover {
+        color: $color-accent;
+        text-decoration: none;
+      }
+    }
+  }
+
+  &__desc {
+    margin: 0 0 0.75rem;
+    font-size: 0.9rem;
+    color: $color-muted;
+    line-height: 1.55;
+  }
+
+  &__tag {
+    display: inline-block;
+    margin: 0;
+    padding: 0.2rem 0.6rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: $color-accent;
+    background: rgba($color-accent, 0.08);
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   15. СПИСОК ВНЕШНИХ ССЫЛОК
+   -------------------------------------------------------------------------- */
+.external-links {
+  padding: 0;
+  margin: 1rem 0;
+  list-style: none;
+
+  li {
+    margin-bottom: 0.6rem;
+    list-style: none;
+
+    &::marker { content: none; }
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0;
+    font-weight: 500;
+
+    &::after {
+      content: "↗";
+      font-size: 0.85em;
+      color: $color-muted;
+      transition: transform 0.2s, color 0.2s;
+    }
+
+    &:hover::after {
+      color: $color-accent;
+      transform: translate(2px, -2px);
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   16. АДАПТАЦИЯ
+   -------------------------------------------------------------------------- */
+@media (max-width: $bp-md) {
+  .hero {
+    padding: 2.5rem 0;
+  }
+
+  .page {
+    max-width: 100%;
+  }
+
+  pre {
+    font-size: 0.8rem;
+    padding: 1rem;
+    padding-top: 2.5rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   17. ВИДЕО-ОБЁРТКА (адаптивная 16:9)
+   -------------------------------------------------------------------------- */
+.video-wrapper {
+  position: relative;
+  padding-bottom: 56.25%; // соотношение сторон 16:9
+  height: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  margin: 1.5rem 0 0.5rem;
+  background: #000;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+
+  iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+}
+
+.video-caption {
+  font-size: 0.875rem;
+  color: $color-muted;
+  margin: 0;
+
+  a {
+    color: $color-accent;
+  }
+}

@@ -1,0 +1,240 @@
+/* ==========================================================================
+   PAGES — точечные стили для отдельных страниц
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. code-compare — сравнение примеров кода на разных языках (compare.html)
+   -------------------------------------------------------------------------- */
+.code-compare {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 1.25rem;
+  margin: 1.5rem 0;
+
+  &__item {
+    background: $color-surface;
+    border: 1px solid $color-border;
+    border-radius: 10px;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+
+    h3 {
+      margin: 0 0 0.75rem;
+      font-size: 1rem;
+      color: $color-accent;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+
+      &::before {
+        content: "";
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        background: $color-accent;
+        border-radius: 50%;
+      }
+    }
+
+    pre {
+      margin: 0;
+      flex: 1;
+    }
+  }
+}
+
+@media (max-width: $bp-md) {
+  .code-compare {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. syntax.html — таблицы и разделы с примерами
+   -------------------------------------------------------------------------- */
+.syntax-page {
+  .page__section {
+    h3 {
+      font-size: 1.05rem;
+      color: $color-text;
+      margin-top: 1.75rem;
+      margin-bottom: 0.5rem;
+      padding-left: 0.75rem;
+      border-left: 3px solid rgba($color-accent, 0.4);
+    }
+  }
+
+  /* Ошибки: невалидный / валидный JSON */
+  pre code.language-json {
+    /* Подсветка комментариев вида // ❌ и // ✅ */
+    /* Реализуется через нативный syntax highlight или оставлено как есть */
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. tools.html — FAQ и карточки инструментов
+   -------------------------------------------------------------------------- */
+.tools-page {
+  .tools-list {
+    margin-bottom: 2.5rem;
+  }
+
+  .faq {
+    margin-top: 2rem;
+  }
+
+  .external-links {
+    background: rgba($color-accent, 0.03);
+    border-radius: 10px;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid $color-border;
+
+    li:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. Списки определений (pitfalls на compare.html и java.html)
+   -------------------------------------------------------------------------- */
+.pitfalls {
+  border-left: 3px solid $color-border;
+  padding-left: 1rem;
+
+  dt {
+    border-left: none;
+    padding-left: 0;
+    margin-left: -1rem;
+    padding-left: 1rem;
+    background: linear-gradient(
+      to right,
+      rgba($color-accent, 0.06) 0%,
+      transparent 100%
+    );
+  }
+
+  dd {
+    margin-left: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   5. Раздел "Шпаргалка" (встречается на нескольких страницах)
+   -------------------------------------------------------------------------- */
+.page__section:has(.tips-list):last-of-type {
+  .tips-list {
+    background: rgba($color-accent, 0.03);
+    border: 1px dashed rgba($color-accent, 0.25);
+    border-radius: 10px;
+    padding: 1.25rem 1.25rem 1.25rem 2.5rem;
+    position: relative;
+
+    li {
+      padding-left: 0;
+
+      &::before {
+        display: none;
+      }
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   6. Отдельные страницы языков — небольшие акценты
+   -------------------------------------------------------------------------- */
+// Страница JavaScript
+.js-page {
+  pre code.language-javascript {
+    // дополнительная стилизация, если понадобится
+  }
+}
+
+// Страница Python
+.python-page {
+  pre code.language-python {
+    //
+  }
+}
+
+// Страница Java
+.java-page {
+  pre code.language-java {
+    //
+  }
+}
+
+// Страница C++
+.cpp-page {
+  pre code.language-cpp {
+    //
+  }
+}
+
+// Страница PHP
+.php-page {
+  pre code.language-php {
+    //
+  }
+}
+
+/* --------------------------------------------------------------------------
+   7. Улучшения типографики на контентных страницах
+   -------------------------------------------------------------------------- */
+.page {
+  /* Буквица / акцентный первый абзац */
+  .lead + p {
+    font-size: 1.05rem;
+  }
+
+  /* Отступы для вложенных списков */
+  ul ul,
+  ol ol,
+  ul ol,
+  ol ul {
+    margin-top: 0.4rem;
+    margin-bottom: 0.4rem;
+  }
+
+  /* Ссылки внутри текста не ломают строку */
+  p a {
+    word-break: break-word;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   8. Мобильные доработки
+   -------------------------------------------------------------------------- */
+@media (max-width: $bp-md) {
+  .code-compare__item {
+    padding: 1rem;
+
+    h3 {
+      font-size: 0.95rem;
+    }
+  }
+
+  .external-links {
+    padding: 1rem !important;
+  }
+
+  .page__section:has(.tips-list):last-of-type .tips-list {
+    padding: 1rem 1rem 1rem 1.25rem;
+  }
+}
+
+@media (max-width: $bp-sm) {
+  .code-compare {
+    gap: 0.75rem;
+  }
+
+  .pitfalls {
+    padding-left: 0.75rem;
+  }
+
+  .pitfalls dt {
+    margin-left: -0.75rem;
+    padding-left: 0.75rem;
+  }
+}

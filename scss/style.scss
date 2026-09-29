@@ -1,0 +1,10 @@
+// 1. Переменные
+@import "variables";
+
+// 2. Jeet из node_modules (путь относительный от scss/)
+@import "../node_modules/jeet/jeet";
+
+// 3. Партиалы проекта
+@import "layout";
+@import "components";
+@import "pages";
