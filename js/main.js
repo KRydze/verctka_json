@@ -51,17 +51,14 @@
      На десктопе работает по hover (через CSS), на мобильных — по клику.
      ------------------------------------------------------------------------ */
   function initSubmenu() {
-    const triggers = document.querySelectorAll('.has-submenu > a');
+    const triggers = document.querySelectorAll('.has-submenu > .submenu-toggle');
 
     triggers.forEach(function (trigger) {
       trigger.addEventListener('click', function (event) {
-        // На мобильных предотвращаем переход по "#"
-        if (window.innerWidth <= 768) {
-          event.preventDefault();
-          const parent = trigger.parentElement;
-          const isOpen = parent.classList.toggle('is-open');
-          trigger.setAttribute('aria-expanded', String(isOpen));
-        }
+        event.preventDefault();
+        const parent = trigger.parentElement;
+        const isOpen = parent.classList.toggle('is-open');
+        trigger.setAttribute('aria-expanded', String(isOpen));
       });
     });
   }
