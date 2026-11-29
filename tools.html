@@ -7,6 +7,7 @@
   <meta name="keywords" content="JSON, валидатор, форматтер, JSONLint, FAQ, инструменты, онлайн">
   <title>Инструменты и FAQ — JSON Guide</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="favicon.ico">
 </head>
 <body>
 
@@ -25,7 +26,7 @@
           <li><a href="index.html">Главная</a></li>
           <li><a href="syntax.html">Синтаксис</a></li>
           <li class="has-submenu">
-            <a href="#" aria-haspopup="true" aria-expanded="false">Языки</a>
+            <button type="button" class="submenu-toggle" aria-haspopup="true" aria-expanded="false">Языки</button>
             <ul class="submenu">
               <li><a href="js.html">JavaScript</a></li>
               <li><a href="python.html">Python</a></li>
@@ -111,7 +112,7 @@
             <li>
               <article class="tool-card">
                 <h3 class="tool-card__title">
-                  <a href="https://www.jsonschema.net/" rel="noopener noreferrer" target="_blank">JSON Schema Generator</a>
+                  <a href="https://json-schema.org/" rel="noopener noreferrer" target="_blank">JSON Schema Generator</a>
                 </h3>
                 <p class="tool-card__desc">
                   Автоматически строит JSON Schema по образцу документа.
@@ -365,7 +366,51 @@
           </ul>
         </section>
 
-        <nav class="page-nav" aria-label="Навигация по страницам">
+        <aside class="tools-sidebar" aria-labelledby="tools-sidebar-title">
+          <h2 id="tools-sidebar-title">Навигация по теме</h2>
+          <p>Быстрый переход к основным материалам JSON Guide.</p>
+          <ul>
+            <li><a href="syntax.html">Синтаксис JSON</a></li>
+            <li><a href="js.html">JSON в JavaScript</a></li>
+            <li><a href="python.html">JSON в Python</a></li>
+            <li><a href="java.html">JSON в Java</a></li>
+            <li><a href="cpp.html">JSON в C++</a></li>
+            <li><a href="php.html">JSON в PHP</a></li>
+            <li><a href="compare.html">Сравнение языков</a></li>
+          </ul>
+        </aside>
+
+        <section class="page__section feedback-section" aria-labelledby="feedback">
+          <h2 id="feedback">Обратная связь</h2>
+          <p>Задайте вопрос о JSON или предложите дополнение к материалам сайта.</p>
+          <form class="feedback-form" action="#" method="get">
+            <div class="feedback-form__field">
+              <label for="feedback-name">Ваше имя</label>
+              <input type="text" id="feedback-name" name="name" autocomplete="name" required>
+            </div>
+            <div class="feedback-form__field">
+              <label for="feedback-email">Электронная почта</label>
+              <input type="email" id="feedback-email" name="email" autocomplete="email" required>
+            </div>
+            <div class="feedback-form__field">
+              <label for="feedback-topic">Тема обращения</label>
+              <select id="feedback-topic" name="topic" required>
+                <option value="">Выберите тему</option>
+                <option value="question">Вопрос по JSON</option>
+                <option value="error">Сообщить об ошибке</option>
+                <option value="suggestion">Предложение</option>
+              </select>
+            </div>
+            <div class="feedback-form__field">
+              <label for="feedback-message">Сообщение</label>
+              <textarea id="feedback-message" name="message" rows="5" required></textarea>
+            </div>
+            <button class="btn btn--primary" type="submit">Отправить</button>
+          </form>
+          <p class="form-note">Демонстрационная форма: серверная отправка данных не настроена.</p>
+        </section>
+
+<nav class="page-nav" aria-label="Навигация по страницам">
           <a href="compare.html" class="page-nav__prev">← Сравнение</a>
           <a href="index.html" class="page-nav__next">На главную →</a>
         </nav>
@@ -377,7 +422,7 @@
 
   <footer class="site-footer">
     <div class="container">
-      <p>© 2025 JSON Guide. Учебный проект по фронтенд-разработке.</p>
+      <p>© 2026 JSON Guide. Учебный проект по фронтенд-разработке.</p>
       <nav aria-label="Навигация в подвале">
         <ul class="footer-nav">
           <li><a href="index.html">Главная</a></li>
